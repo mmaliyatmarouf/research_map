@@ -1,0 +1,817 @@
+{
+  "id": "ai",
+  "name": "Machine learning",
+  "emoji": "🧠",
+  "tags": ["math", "code"],
+  "accent": "#5b35f5",
+  "tagline": "Programs that learn patterns from data and make predictions.",
+  "checked": "2026-12-22",
+
+  "overview": {
+    "what": [
+      "Machine learning (ML) is a way of writing programs that learn from examples instead of following only hand-written rules. You show a program thousands of emails, some marked “spam” and some “not spam”. It finds patterns in the words and learns to label new emails by itself.",
+      "The “learning” happens by adjusting numbers inside a mathematical recipe called a model, so that the model’s answers get closer to the right ones. Once training is finished, the model can answer questions about data it has never seen before. That ability to work on new data is the whole point; memorising the training examples is easy and not useful.",
+      "ML is the engine behind a huge part of modern AI (artificial intelligence, the broad idea of machines doing tasks that seem to need human intelligence). Common uses include spotting tumours in medical scans, translating languages, recommending videos, detecting fraud and letting a robot steer around obstacles.",
+      "Research in ML is not only about building bigger models. A lot of thesis-sized work asks careful questions: Does this method work on Bangla text, or on low-quality photos, or on data from a rural clinic? Can the model run on a cheap phone? Can we explain why it said “no”? Those questions matter, are answerable in a semester, and often produce genuinely useful findings for Bangladesh and beyond."
+    ],
+    "thesisLooksLike": "A typical undergraduate ML thesis picks one clear question, reviews a handful of relevant papers, and then runs a fair experiment on real data. For example: “How well do three lightweight models detect rice-leaf disease in photos taken with low-cost Android phones?” You collect or find a labelled dataset, train and test the models under identical rules, compare accuracy, speed and mistakes, and discuss who could be helped or hurt by the result. Some theses also contribute a new dataset (for example Bangla speech or local crop images), which is a respected contribution in its own right.",
+    "likes": [
+      "You enjoy finding patterns and asking “what would predict this?”",
+      "You are comfortable spending time with data, numbers and messy details.",
+      "You are willing to learn some maths (probability, vectors, calculus basics) step by step.",
+      "You like trying things, measuring them and improving them rather than just reading theory.",
+      "You want your work to have visible real-world impact, in health, farming, education or language."
+    ],
+    "dislikes": [
+      "You dislike debugging code or waiting for experiments to finish.",
+      "You want a thesis that is purely about proofs with no data or experiments.",
+      "You have no patience for cleaning datasets and checking for mistakes.",
+      "You need every step to be clear before you start; ML projects involve trial and error.",
+      "You strongly prefer building hardware or working directly with people over working with models."
+    ],
+    "glance": [
+      { "label": "Maths", "value": "Moderate to heavy (depends on topic)" },
+      { "label": "Coding", "value": "Heavy (mostly Python)" },
+      { "label": "Hardware", "value": "A laptop; free GPU notebooks are enough for most topics" },
+      { "label": "Time", "value": "6 months fits a focused project; deeper work needs longer" },
+      { "label": "Cost", "value": "Mostly free; costs rise only if you need paid compute or paid data" }
+    ]
+  },
+
+  "prerequisites": [
+    {
+      "name": "Python basics",
+      "why": "Almost every ML tool and tutorial uses Python. You need variables, loops, functions, lists and dictionaries, and the confidence to read an error message."
+    },
+    {
+      "name": "School maths: functions, graphs and algebra",
+      "why": "A model is a function with adjustable numbers. Knowing how graphs change when you change a number makes “training” much easier to picture."
+    },
+    {
+      "name": "Basic statistics and probability",
+      "why": "You will meet averages, spread, chance, and the difference between “typical” and “certain”. This helps you judge whether a result is real or just luck."
+    },
+    {
+      "name": "Vectors and matrices (at a gentle level)",
+      "why": "Data tables and images are stored as grids of numbers. You do not need a full linear-algebra course before starting; learn matrix multiplication and dot products when your roadmap reaches them."
+    },
+    {
+      "name": "Spreadsheet comfort",
+      "why": "Before using libraries, it helps to open a data table in Excel or Google Sheets and look for missing values, strange units and duplicated rows."
+    }
+  ],
+
+  "coreConcepts": [
+    { "term": "Machine learning", "explain": "Getting a computer to learn a pattern from examples so it can make decisions or predictions about new data." },
+    { "term": "Features and labels", "explain": "Features are the input facts about each example (age, pixel values, words). The label is the answer you want to predict (disease or not, spam or not)." },
+    { "term": "Dataset", "explain": "A collection of examples used for learning or testing. It is usually stored as a table, a folder of images or a text file." },
+    { "term": "Supervised learning", "explain": "Learning from examples that already have the right answer attached (labelled data). Most classic ML theses use supervised learning." },
+    { "term": "Unsupervised learning", "explain": "Finding structure in data that has no labels, such as grouping similar customers together." },
+    { "term": "Classification and regression", "explain": "Classification predicts a category (spam/not spam, disease type). Regression predicts a number (yield in kilograms, temperature tomorrow)." },
+    { "term": "Training set and test set", "explain": "The training set is what the model learns from. The test set is kept hidden until the end to check whether the model really works on new examples." },
+    { "term": "Overfitting", "explain": "When a model memorises the training examples, including their noise, and performs poorly on new data. It is like memorising past exam answers without understanding the subject." },
+    { "term": "Underfitting", "explain": "When a model is too simple to capture the real pattern, so it performs poorly even on the training data." },
+    { "term": "Bias and variance", "explain": "Bias is the error from a model being too simple or having wrong assumptions. Variance is the error from a model being too sensitive to the particular training examples. Good models balance the two." },
+    { "term": "Model", "explain": "The mathematical recipe the system learns. A trained model is a model with its numbers (parameters) fixed so it can make predictions." },
+    { "term": "Parameters and hyperparameters", "explain": "Parameters are the numbers the model learns on its own during training. Hyperparameters are the settings you choose before training, like how many trees a random forest builds." },
+    { "term": "Loss and gradient descent", "explain": "The loss is a number saying how wrong the model currently is. Gradient descent is a procedure that adjusts the model’s numbers step by step to make the loss smaller." },
+    { "term": "Neural network", "explain": "A model made of layers of simple units connected by tunable weights. With several layers it becomes a “deep” network, the basis of deep learning." },
+    { "term": "Deep learning", "explain": "Machine learning with multi-layer neural networks. It shines when there is a lot of data such as images, audio or text, but usually needs more computing power than classic ML." },
+    { "term": "Accuracy, precision and recall", "explain": "Accuracy is the share of answers that are correct. Precision asks: of the cases the model flagged, how many were really positive? Recall asks: of all the real positive cases, how many did the model find? For rare diseases, accuracy alone can be misleading." },
+    { "term": "Cross-validation", "explain": "A fairer way to test a model: split the data into several parts, train on all but one part and test on the rest, rotating which part is left out, then average the results." },
+    { "term": "Benchmark", "explain": "A standard dataset and set of rules that many researchers use, so results from different papers can be compared honestly." },
+    { "term": "Generative model", "explain": "A model that creates new content such as text, images or audio, instead of only labelling or predicting. Large language models (LLMs) are generative models for text." },
+    { "term": "Transformer and large language model (LLM)", "explain": "A transformer is a neural-network design that pays attention to the most relevant parts of its input. Large language models such as ChatGPT-style systems are very large transformers trained on huge amounts of text to predict what comes next." },
+    { "term": "Reinforcement learning", "explain": "Learning by trial and error. An agent takes actions in an environment and receives rewards, and it learns a strategy that earns more reward over time." },
+    { "term": "Explainability", "explain": "Methods that help people understand why a model produced a particular output. It matters when a doctor or judge needs to trust or question a prediction." },
+    { "term": "Data bias and fairness", "explain": "A model learns the patterns in its data, including unfair ones. If women or rural patients are underrepresented, the model may work worse for them. Fairness research measures and tries to reduce that gap." }
+  ],
+
+  "realExamples": [
+    {
+      "title": "AlphaFold: predicting the 3D shape of proteins",
+      "text": "Proteins do their jobs by folding into complicated 3D shapes, and the shape is usually very hard to find by experiments alone. AlphaFold, a deep-learning system from DeepMind, predicted many protein structures with remarkable accuracy and released them for researchers around the world. Published in Nature in 2021.",
+      "links": [
+        { "label": "Highly accurate protein structure prediction with AlphaFold (Nature, 2021)", "url": "https://doi.org/10.1038/s41586-021-03819-2" }
+      ]
+    },
+    {
+      "title": "AlphaGo: learning to play Go at world-champion level",
+      "text": "Go is an ancient board game with more possible positions than there are atoms in the observable universe, so brute-force search is impossible. AlphaGo combined deep neural networks with search and reinforcement learning, and in 2016 it defeated one of the world’s top players. The system was described in Nature in 2016.",
+      "links": [
+        { "label": "Mastering the game of Go with deep neural networks and tree search (Nature, 2016)", "url": "https://doi.org/10.1038/nature16961" }
+      ]
+    },
+    {
+      "title": "Detecting diabetic eye disease from retinal images",
+      "text": "Diabetic retinopathy is a leading cause of blindness, and many patients never get screened because there are too few eye specialists. A deep-learning system trained on over a hundred thousand retinal images was evaluated in 2016 and performed strongly in detecting the disease. Published in JAMA.",
+      "links": [
+        { "label": "Development and Validation of a Deep Learning Algorithm for Detection of Diabetic Retinopathy (JAMA, 2016)", "url": "https://doi.org/10.1001/jama.2016.17216" }
+      ]
+    },
+    {
+      "title": "Google Gboard: federated learning on millions of phones",
+      "text": "When your phone suggests the next word, it can learn from your typing without sending your messages to a server. In federated learning, each phone trains a local improvement and shares only an updated model, never the raw text. A 2018 paper from Google described this for Gboard’s next-word prediction.",
+      "links": [
+        { "label": "Federated Learning for Mobile Keyboard Prediction (arXiv, 2018)", "url": "https://arxiv.org/abs/1811.03604" }
+      ]
+    },
+    {
+      "title": "Where AI goes wrong: bias and fairness",
+      "text": "ML systems learn from human-made data, so they can repeat and even amplify unfair patterns. A large 2021 survey maps the many ways bias appears in ML, from data collection to deployment. Another well-known 2021 paper, “On the Dangers of Stochastic Parrots”, argues that very large language models need careful thought about their environmental, social and financial costs.",
+      "links": [
+        { "label": "A Survey on Bias and Fairness in Machine Learning (ACM, 2021)", "url": "https://doi.org/10.1145/3457607" },
+        { "label": "On the Dangers of Stochastic Parrots (ACM, 2021)", "url": "https://doi.org/10.1145/3442188.3445922" }
+      ]
+    }
+  ],
+
+  "tools": [
+    { "name": "Python", "use": "The most widely used programming language in machine learning, with a huge collection of free libraries.", "url": "https://www.python.org/" },
+    { "name": "NumPy", "use": "The standard library for fast maths on arrays of numbers, which are the building blocks of every ML model.", "url": "https://numpy.org/" },
+    { "name": "pandas", "use": "Opens tables (CSV, Excel), cleans messy rows, filters columns and answers quick questions about your dataset.", "url": "https://pandas.pydata.org/" },
+    { "name": "scikit-learn", "use": "A friendly toolbox of classic ML methods: decision trees, random forests, logistic regression, clustering and evaluation tools. Best first library for tabular data.", "url": "https://scikit-learn.org/stable/" },
+    { "name": "PyTorch", "use": "A popular library for building and training neural networks. Many research papers release their code in PyTorch.", "url": "https://pytorch.org/" },
+    { "name": "TensorFlow", "use": "Another major library for neural networks and on-device / production models, developed by Google.", "url": "https://www.tensorflow.org/" },
+    { "name": "Keras", "use": "A beginner-friendly way to build neural networks that runs on top of TensorFlow and other backends.", "url": "https://keras.io/" },
+    { "name": "Google Colab", "use": "Free notebooks in your browser, with a free GPU for many tasks. No installation and nothing to buy; your browser just needs an internet connection.", "url": "https://colab.research.google.com/" },
+    { "name": "Kaggle", "use": "Free datasets, a notebook environment with GPUs and a huge library of community tutorials.", "url": "https://www.kaggle.com/" },
+    { "name": "Hugging Face", "use": "A hub for downloading and sharing pre-trained models (especially language and vision models) and datasets, with simple Python libraries.", "url": "https://huggingface.co/" },
+    { "name": "Jupyter", "use": "An interactive notebook where you mix code, text and graphs, ideal for experiments and keeping a record of what you tried.", "url": "https://jupyter.org/" },
+    { "name": "UCI Machine Learning Repository", "use": "A classic archive of free, well-known datasets for practising tabular ML projects.", "url": "https://archive.ics.uci.edu/" }
+  ],
+
+  "roadmap": [
+    {
+      "id": "stage-1",
+      "stage": "Weeks 1–3",
+      "duration": "3 weeks · about 5–7 hours a week",
+      "title": "From zero to your first trained model",
+      "learn": [
+        "Python basics: variables, loops, functions, lists and dictionaries.",
+        "What machine learning is: learning patterns from examples rather than writing rules by hand.",
+        "Supervised learning: features, labels, classification and regression.",
+        "Why we split data into training and test sets.",
+        "Use NumPy and pandas to load a small table, inspect it and clean obvious problems.",
+        "Train a simple scikit-learn classifier (for example logistic regression or a decision tree) in a notebook."
+      ],
+      "build": "Load a small public table such as the Iris dataset, train one simple classifier, and print its accuracy on a held-out test set. Write two sentences explaining what the number means and what it does not."
+    },
+    {
+      "id": "stage-2",
+      "stage": "Weeks 4–8",
+      "duration": "5 weeks · about 6–8 hours a week",
+      "title": "Think like an ML researcher",
+      "learn": [
+        "Bias and variance, overfitting and underfitting, and how to spot each from your numbers.",
+        "Decision trees, random forests and k-nearest neighbours, and when a simple model beats a fancy one.",
+        "Cross-validation and why a single lucky split is not enough.",
+        "Accuracy versus precision, recall and F1 score, especially for imbalanced data.",
+        "Everyday statistics and linear algebra behind the algorithms: averages, spread, vectors and matrices.",
+        "Read one survey paper and one video from the guide’s list, taking notes in your own words."
+      ],
+      "build": "Compare at least three models on the same dataset with the same train/test split. Make a table of accuracy, precision and recall, notice one weakness of each model, and write a one-page report that a classmate could follow."
+    },
+    {
+      "id": "stage-3",
+      "stage": "Weeks 9–16+",
+      "duration": "8+ weeks · this is where a thesis question begins",
+      "title": "Go deeper: neural networks and a mini research question",
+      "learn": [
+        "Neural networks: layers, weights, loss and gradient descent, using a gentle visual intro before heavy formulas.",
+        "Train a small neural network or fine-tune a small pre-trained model with PyTorch or TensorFlow in a free GPU notebook.",
+        "How a transformer and large language model work at a high level, and why evaluation is hard.",
+        "How to read a research paper: first the title, abstract, figures and conclusion; only later the maths.",
+        "Responsible ML: data bias, privacy, energy costs and how to write an honest limitations section.",
+        "Basic research integrity: keep a logbook, record hyperparameters, and never tune on the test set."
+      ],
+      "build": "Pick one narrow research question, for example: “Can a smaller model keep the accuracy of a larger one on this Bangla dataset?” Run a fair comparison, record every setting, and write up the result including three things that did not work and why."
+    }
+  ],
+
+  "practiceProject": {
+    "id": "project",
+    "title": "Predict a real outcome from a small table of data",
+    "goal": "Build a complete, honest mini-study on a small public dataset: train two classic models, evaluate them properly, and explain the result in plain English for someone who has never seen your data. It is not your thesis — it is your warm-up that proves you can run the whole loop.",
+    "time": "8–12 hours",
+    "level": "Beginner",
+    "youNeed": [
+      "Python (Anaconda or any install) and Jupyter, or a free Google Colab notebook",
+      "pandas and scikit-learn (both free)",
+      "One small tabular dataset with a clear column to predict (use what your teacher provides, or choose from the UCI archive)",
+      "A notebook or paper logbook to write down what you try"
+    ],
+    "steps": [
+      { "title": "Frame the question. ", "text": "Write one sentence: “Given [features], can we predict [label]?” For example: “Given measurements of a patient, can we predict whether a tumour is malignant?”" },
+      { "title": "Load and inspect. ", "text": "Open the data with pandas. Check how many rows and columns it has, what each column means, where values are missing, and whether any units look strange." },
+      { "title": "Clean gently and split. ", "text": "Fix only problems you can justify (for example, fill a few missing numbers with the column median). Then split the rows into a training set and a test set before doing any model training." },
+      { "title": "Train two simple models. ", "text": "Fit a logistic regression or decision tree, and a random forest, using only the training set. Print the main settings you chose." },
+      { "title": "Evaluate on the test set. ", "text": "Report accuracy, and also precision and recall if the classes are unbalanced. Look at which rows your model got wrong — mistakes are often more informative than the score." },
+      { "title": "Write your five-sentence result. ", "text": "Question, data, method, result and limitation, in five sentences without jargon. If a friend can repeat back what you found, you are done." }
+    ],
+    "learn": [
+      "How the whole ML workflow feels from question to conclusion.",
+      "Why the test set must stay untouched until the final evaluation.",
+      "How to judge whether a difference between two models is meaningful.",
+      "How to spot data problems that would make a result untrustworthy.",
+      "How to explain numbers honestly without overclaiming."
+    ]
+  },
+
+  "subfields": [
+    {
+      "id": "tabular",
+      "name": "Tabular and classic machine learning",
+      "explain": "When data sits in a neat table of rows and columns, classic methods such as decision trees, random forests, logistic regression and gradient boosting often work surprisingly well. They train quickly on an ordinary laptop, are easier to explain than deep networks, and are still the daily tool of banks, hospitals and analytics teams. For a first thesis they are ideal: fair comparisons fit inside one semester, every result has a clear reason, and the methods are well supported by scikit-learn.",
+      "topics": [
+        {
+          "id": "tab-simple-vs-complex",
+          "title": "Do simple models match complex ones on a small local dataset?",
+          "difficulty": "Beginner",
+          "data": "A public table with hundreds to a few thousand rows, for example from the UCI archive, with one clear outcome to predict.",
+          "tools": "Python, pandas, scikit-learn",
+          "time": "8–10 weeks",
+          "why": "It is a complete and fair comparison that runs on a basic laptop. If the simple model is nearly as good, that is a useful finding for anyone with limited computing; if not, you can explain where the gap comes from."
+        },
+        {
+          "id": "tab-crop-prediction",
+          "title": "Predicting crop yield from weather and farming records in Bangladesh",
+          "difficulty": "Intermediate",
+          "data": "Open historical crop and weather statistics for Bangladesh from official open-data sources, cleaned and documented by you.",
+          "tools": "Python, pandas, scikit-learn",
+          "time": "10–12 weeks",
+          "why": "It connects ML to a pressing local problem, agriculture, and the main challenge, finding and cleaning trustworthy data, is a valuable skill in itself."
+        }
+      ],
+      "findMore": [
+        { "label": "Google Scholar: tabular machine learning survey", "url": "https://scholar.google.com/scholar?q=tabular+machine+learning+survey" },
+        { "label": "arXiv: tabular machine learning", "url": "https://arxiv.org/search/?searchtype=all&query=tabular+machine+learning" }
+      ]
+    },
+    {
+      "id": "deep-learning",
+      "name": "Deep learning",
+      "explain": "Deep learning uses neural networks with several layers to learn patterns directly from raw images, audio or text. Instead of a person deciding which features matter, the network discovers useful features by itself from a lot of examples. This is the area behind modern image recognition, speech assistants and generative AI. It needs more data and computing than classic ML, but free GPU notebooks are enough to train small models, which is exactly the right scale for an undergraduate thesis.",
+      "topics": [
+        {
+          "id": "dl-local-images",
+          "title": "Train a small image classifier for a local problem and analyse where it fails",
+          "difficulty": "Intermediate",
+          "data": "A few hundred to a few thousand labelled photos you collect or download legally, for example leaf diseases, local street signs or handwritten Bangla digits.",
+          "tools": "Python, PyTorch or TensorFlow, a free GPU notebook",
+          "time": "10–12 weeks",
+          "why": "Collecting a well-documented local image dataset is itself a contribution. Analysing the mistakes (poor light, blur, uncommon classes) turns a simple project into a real study."
+        },
+        {
+          "id": "dl-explain-decisions",
+          "title": "Making a deep-learning model’s decisions easier to inspect for non-experts",
+          "difficulty": "Intermediate",
+          "data": "An existing public image dataset, such as a medical-imaging or plant-disease set that permits research use.",
+          "tools": "Python, PyTorch, class-activation heatmaps or another explanation method",
+          "time": "10–12 weeks",
+          "why": "Accuracy is not enough when people must trust a system. Adding a visual explanation and testing whether users actually understand it is a focused, human-centred deep-learning question."
+        }
+      ],
+      "findMore": [
+        { "label": "Google Scholar: deep learning survey", "url": "https://scholar.google.com/scholar?q=deep+learning+survey" },
+        { "label": "arXiv: deep learning", "url": "https://arxiv.org/search/?searchtype=all&query=deep+learning" }
+      ]
+    },
+    {
+      "id": "generative-ai",
+      "name": "Generative AI and large language models",
+      "explain": "Generative models create new text, images, audio or code. Large language models (LLMs) are very large transformer networks trained on enormous amounts of text to predict what comes next, and that simple training goal produces systems that can answer questions, summarise and write. This is one of the fastest-moving areas of research, with big open questions about evaluation, truthfulness, Bangla and other under-served languages, and the energy cost of training and running these systems. For a thesis, choose a narrow question you can measure on a small model or a frozen tool, so your computer and your budget are enough.",
+      "topics": [
+        {
+          "id": "gen-bangla-eval",
+          "title": "How well do small language models handle everyday Bangla questions?",
+          "difficulty": "Advanced",
+          "data": "A carefully written set of Bangla prompts and correct answers, checked by native speakers, plus any existing Bangla benchmark you can legitimately use.",
+          "tools": "Python, Hugging Face, a free or lab GPU notebook",
+          "time": "12+ weeks",
+          "why": "Bangla is under-served by language technology, so a careful evaluation dataset and benchmark study is directly useful. Pick small models that fit free GPU memory."
+        },
+        {
+          "id": "gen-wrong-answers",
+          "title": "Can a lightweight checker flag wrong or made-up answers in a study assistant?",
+          "difficulty": "Intermediate",
+          "data": "A set of questions paired with model answers, including deliberately wrong and made-up ones, labelled by you with a written rulebook.",
+          "tools": "Python, Hugging Face transformers, basic statistics",
+          "time": "10–12 weeks",
+          "why": "LLMs often state false things confidently. Studying a small, measurable checker on a limited question set is a realistic way to touch this hot topic without needing enormous computing."
+        }
+      ],
+      "findMore": [
+        { "label": "Google Scholar: large language models survey", "url": "https://scholar.google.com/scholar?q=large+language+models+survey" },
+        { "label": "arXiv: pre-trained transformer language models", "url": "https://arxiv.org/search/?searchtype=all&query=pre-trained+transformer+language+models" }
+      ]
+    },
+    {
+      "id": "rl",
+      "name": "Reinforcement learning",
+      "explain": "Reinforcement learning (RL) teaches an agent by trial and error. The agent tries actions in an environment, receives rewards or penalties, and gradually learns a policy, a rule for choosing actions, that earns more reward. It is how computers learned to play Go and control robots, and it is used in resource scheduling and traffic control. RL is mathematically playful and often needs lots of simulated experience, which makes simulation-based questions the right fit for a semester project.",
+      "topics": [
+        {
+          "id": "rl-better-reward",
+          "title": "Does a smarter reward signal help a simple agent learn a control task faster?",
+          "difficulty": "Intermediate",
+          "data": "No dataset needed: a standard simulator generates the experience, for example balancing a pole on a moving cart.",
+          "tools": "Python and a standard reinforcement-learning simulator",
+          "time": "8–12 weeks",
+          "why": "The question is narrow and measurable: learning speed and final performance are easy to plot and compare. It also runs fine on an ordinary laptop."
+        },
+        {
+          "id": "rl-traffic-signals",
+          "title": "Reinforcement learning for adaptive traffic-signal timing in a simulated city junction",
+          "difficulty": "Advanced",
+          "data": "Simulation only: traffic flows you configure in a simulator, calibrated with any open local traffic counts you can find.",
+          "tools": "Python, a traffic simulator, basic ML libraries",
+          "time": "12+ weeks",
+          "why": "Traffic congestion is a familiar problem in Bangladesh’s cities. A simulated study with honest limits (it is not tested on real roads) is still a meaningful exploration of adaptive control."
+        }
+      ],
+      "findMore": [
+        { "label": "Google Scholar: reinforcement learning survey", "url": "https://scholar.google.com/scholar?q=reinforcement+learning+survey" },
+        { "label": "arXiv: reinforcement learning", "url": "https://arxiv.org/search/?searchtype=all&query=reinforcement+learning" }
+      ]
+    },
+    {
+      "id": "efficient-ml",
+      "name": "Efficient and on-device machine learning",
+      "explain": "This subfield asks: can we get the same usefulness from less memory, less energy and slower or cheaper chips? The goal is to run models on phones, microcontrollers and other small devices, where the internet may be slow, electricity is limited and privacy matters because data never leaves the device. Techniques include smaller network designs, compressing trained models, and careful measurement of speed, memory and battery use. It is a practical, hardware-aware corner of ML with plenty of room for undergraduate experiments.",
+      "topics": [
+        {
+          "id": "eff-compression-tradeoff",
+          "title": "How small can a model get before its accuracy drops too far?",
+          "difficulty": "Intermediate",
+          "data": "An existing public dataset, plus a target phone or an emulator to measure the compressed model.",
+          "tools": "Python, PyTorch or TensorFlow, model-compression tools",
+          "time": "10–12 weeks",
+          "why": "Everyone talks about bigger models; small, careful comparisons of size versus accuracy versus speed are useful and run on modest hardware."
+        },
+        {
+          "id": "eff-tinyml-sensor",
+          "title": "A tiny keyword-spotting or sensor model on an inexpensive microcontroller",
+          "difficulty": "Intermediate",
+          "data": "A small audio or sensor dataset (for example short spoken words or motion readings) you can collect or obtain legally.",
+          "tools": "A microcontroller such as an Arduino or Raspberry Pi Pico, a tinyML framework, Python",
+          "time": "10–14 weeks",
+          "why": "It produces a working physical demonstration and forces honest thinking about memory, latency and accuracy trade-offs on a real chip."
+        }
+      ],
+      "findMore": [
+        { "label": "Google Scholar: efficient machine learning survey", "url": "https://scholar.google.com/scholar?q=efficient+machine+learning+survey" },
+        { "label": "arXiv: tiny machine learning", "url": "https://arxiv.org/search/?searchtype=all&query=tiny+machine+learning" }
+      ]
+    },
+    {
+      "id": "responsible-ml",
+      "name": "Responsible, fair and trustworthy machine learning",
+      "explain": "As ML makes more decisions about people, questions of fairness, privacy, transparency and accountability become research topics in their own right. Researchers measure whether models work equally well for different groups, study how much private information can leak from trained models, design ways to explain predictions, and think about the energy and labour costs of large models. This subfield suits students who like a mix of technical experiments and careful, critical reasoning about who is affected.",
+      "topics": [
+        {
+          "id": "fair-health-groups",
+          "title": "Does a health-risk prediction model perform equally well across groups?",
+          "difficulty": "Intermediate",
+          "data": "A public health dataset with group information such as age, sex or region, used under its licence and with ethics approval if required.",
+          "tools": "Python, pandas, scikit-learn, fairness metrics",
+          "time": "8–12 weeks",
+          "why": "The method is clear, the social importance is high, and the findings can directly guide how a model should or should not be used."
+        },
+        {
+          "id": "fair-federated-privacy",
+          "title": "In federated learning, what can an observer infer from shared model updates?",
+          "difficulty": "Advanced",
+          "data": "Simulated clients using an existing public dataset such as an image or text classification set.",
+          "tools": "Python, PyTorch, a federated-learning simulator",
+          "time": "12+ weeks",
+          "why": "Federated learning is often described as private by design. Testing how much can still be inferred, and what defence reduces it, is a timely security-minded ML question."
+        }
+      ],
+      "findMore": [
+        { "label": "Google Scholar: fairness and trustworthy machine learning", "url": "https://scholar.google.com/scholar?q=fairness+trustworthy+machine+learning+survey" },
+        { "label": "arXiv: fairness in machine learning", "url": "https://arxiv.org/search/?searchtype=all&query=fairness+machine+learning" }
+      ]
+    }
+  ],
+
+  "futureDirections": [
+    "Evaluation that people can trust: as language models and chatbots write more fluent text, measuring whether their answers are true, safe and useful is a fast-growing research area.",
+    "Smaller, cheaper and greener models: making strong models run on ordinary devices and with far less energy is both an environmental and an access question, especially for students and clinics with limited budgets.",
+    "Language technology for under-served languages: Bangla, other South Asian languages and local dialects still have far fewer datasets, benchmarks and tools than English.",
+    "Machine learning for health, climate and agriculture: low-cost screening from medical images, crop-disease detection from phone photos, flood forecasting and smart energy use are active and locally important areas.",
+    "Human-centred and explainable AI: helping doctors, teachers and farmers understand and challenge model outputs, rather than simply following them.",
+    "Privacy-preserving and federated learning: training models across many phones or hospitals without moving raw private data.",
+    "Reliable reinforcement learning and agents: making learning-by-trial systems safer, faster to train and useful in scheduling, robotics and simulations."
+  ],
+
+  "openProblems": [
+    "How should we evaluate large language models so that scores reflect real usefulness and truthfulness, not just memorised test patterns?",
+    "How can small models on low-cost devices keep high accuracy on the noisy, low-resource data common in Bangladesh?",
+    "What is the fairest way to handle missing or unreliable labels in health datasets collected in rural clinics?",
+    "When and why do models rely on shortcuts, spurious clues that do not hold in the real world, instead of the true underlying signal?",
+    "How much private information can be reconstructed from models or shared updates, and what practical defences actually work?",
+    "How can a non-expert user check a model’s suggestion cheaply, for example a farmer checking a crop-disease prediction from a photo?",
+    "How can we reduce the energy cost of training and running models without locking out students and researchers with small budgets?"
+  ],
+
+  "ethicsConcerns": [
+    "Biased or incomplete data: a model trained mostly on urban, male or English-language data can quietly work worse for other groups. Report who is in your data and who is missing.",
+    "Privacy: medical records, photos of faces and typing logs are sensitive. Use public or consented data, remove identifying details, and avoid collecting more than you need.",
+    "Overclaiming: a model that gets 95% on one small test set is not “ready for hospitals”. State clearly what your study does and does not show.",
+    "Harmful use: the same model that detects fake news can help create convincing fake text or images. Think about misuse in your field.",
+    "Consent and fairness for participants: if you collect photos, voices or survey data from people, explain the purpose in plain language and get informed consent, plus ethics approval from your department.",
+    "Energy and cost: large models use a lot of electricity. Prefer the smallest model that answers your research question and mention the compute you used.",
+    "Academic honesty: cite datasets and code, follow their licences, and never hide results that did not fit your hypothesis."
+  ],
+
+  "practicalTips": [
+    "Keep a logbook from day one: date, what you changed, what happened. Your future self and your supervisor will thank you.",
+    "Start with a small, honestly cleaned dataset rather than chasing the biggest one. A trustworthy small study beats a messy big one.",
+    "Split off your test set early and keep your hands off it until the final evaluation. Tuning on the test set is a silent way to fool yourself.",
+    "Report all baselines and failures, not only the winning run. A comparison table with consistent settings is at the heart of a good thesis.",
+    "Write down the exact random seeds, library versions and hyperparameters; one line in your notebook saves hours of confusion.",
+    "Check the licence and permitted uses of every dataset and model before you build on it.",
+    "Read the abstract, figures and conclusion of a paper first. You do not need to understand every equation to get the main idea.",
+    "Talk to your supervisor early about scope: a question that fits six months is better than a dream that fits five years."
+  ],
+
+  "quizCaveats": {
+    "lowTime": "A one-semester ML thesis is possible if you choose a classic model on an existing dataset and keep the question very narrow. Avoid training large deep networks or collecting a big new dataset from scratch.",
+    "basicLaptop": "You do not need a GPU on your desk: many ML projects with classic models run on a basic laptop, and free cloud notebooks cover small deep-learning experiments. Plan around them and save your work often.",
+    "lowMaths": "ML uses some maths, especially statistics and vectors. You can start by building and testing models, then learn each concept when your project needs it. A classic-ML project is the gentlest way in.",
+    "lowCoding": "You can still start with ML, but expect to spend your first few weeks on Python and pandas. Partnering with a classmate on the early setup, or using guided notebooks, can help you catch up."
+  },
+
+  "people": [
+    {
+      "name": "Alan Turing",
+      "role": "Mathematician and early computer scientist",
+      "contribution": "Asked “Can machines think?” in his 1950 paper and proposed the imitation game, now often called the Turing test. His work laid foundations for computer science and for thinking about machine intelligence.",
+      "link": { "label": "Computing Machinery and Intelligence (Mind, 1950)", "url": "https://doi.org/10.1093/mind/LIX.236.433" },
+      "checked": "2026-12-22"
+    },
+    {
+      "name": "Arthur Samuel",
+      "role": "Pioneer of machine learning",
+      "contribution": "Wrote one of the first programs that learned from experience: a checkers player that improved its play through games (1959). He helped popularise the term “machine learning”.",
+      "link": { "label": "Some Studies in Machine Learning Using the Game of Checkers (IBM Journal, 1959)", "url": "https://doi.org/10.1147/rd.33.0210" },
+      "checked": "2026-12-22"
+    },
+    {
+      "name": "Geoffrey Hinton",
+      "role": "Computer scientist and cognitive psychologist",
+      "contribution": "A leading figure in neural networks and deep learning. He co-authored the 2012 AlexNet paper, which showed that a deep network could classify images far better than earlier methods, and the 2015 Nature review “Deep learning”.",
+      "link": { "label": "Official page, University of Toronto", "url": "https://www.cs.toronto.edu/~hinton/" },
+      "checked": "2026-12-22"
+    },
+    {
+      "name": "Yann LeCun",
+      "role": "Computer scientist",
+      "contribution": "Known for convolutional neural networks for image recognition and handwriting reading, and co-author of the 2015 Nature review “Deep learning” with Bengio and Hinton.",
+      "link": { "label": "Official page, NYU", "url": "https://cs.nyu.edu/~yann/" },
+      "checked": "2026-12-22"
+    },
+    {
+      "name": "Yoshua Bengio",
+      "role": "Computer scientist",
+      "contribution": "A pioneer of neural networks and deep learning, with influential early work on neural language models, and co-author of the 2015 Nature review “Deep learning”.",
+      "link": { "label": "Official page", "url": "https://yoshuabengio.org/" },
+      "checked": "2026-12-22"
+    },
+    {
+      "name": "Fei-Fei Li",
+      "role": "Computer scientist",
+      "contribution": "Led the creation of ImageNet, the large labelled image dataset that helped train and compare deep-learning vision systems, and has been a leading voice for human-centred AI.",
+      "link": { "label": "Profile, Stanford University", "url": "https://profiles.stanford.edu/fei-fei-li" },
+      "checked": "2026-12-22"
+    },
+    {
+      "name": "Andrew Ng",
+      "role": "Computer scientist and educator",
+      "contribution": "A pioneer in online AI education who co-founded Coursera, and a researcher and builder of machine-learning systems. His free courses are how many students around the world, including in Bangladesh, first learn ML.",
+      "link": { "label": "Official page", "url": "https://www.andrewng.org/" },
+      "checked": "2026-12-22"
+    },
+    {
+      "name": "Timnit Gebru",
+      "role": "Computer scientist and AI ethics researcher",
+      "contribution": "Known for research on bias in machine learning, including face-analysis systems, and for co-founding the DAIR Institute. She co-authored the 2021 paper “On the Dangers of Stochastic Parrots” about large language models.",
+      "link": { "label": "DAIR Institute", "url": "https://www.dair-institute.org/" },
+      "checked": "2026-12-22"
+    }
+  ],
+
+  "venues": [
+    { "name": "NeurIPS", "type": "Conference", "scope": "One of the largest and most prestigious annual conferences in machine learning and computational neuroscience.", "url": "https://neurips.cc/", "checked": "2026-12-22" },
+    { "name": "ICML", "type": "Conference", "scope": "The International Conference on Machine Learning, a top venue for core ML research.", "url": "https://icml.cc/", "checked": "2026-12-22" },
+    { "name": "ICLR", "type": "Conference", "scope": "The International Conference on Learning Representations, known for deep learning and representation learning.", "url": "https://iclr.cc/", "checked": "2026-12-22" },
+    { "name": "AAAI", "type": "Conference", "scope": "A major conference of the Association for the Advancement of Artificial Intelligence, covering AI broadly including ML.", "url": "https://aaai.org/conference/aaai/", "checked": "2026-12-22" },
+    { "name": "IJCAI", "type": "Conference", "scope": "The International Joint Conference on Artificial Intelligence, a broad AI conference with a long history.", "url": "https://www.ijcai.org/", "checked": "2026-12-22" },
+    { "name": "Journal of Machine Learning Research (JMLR)", "type": "Journal", "scope": "A respected open-access journal that publishes theoretical and applied machine-learning research.", "url": "https://www.jmlr.org/", "checked": "2026-12-22" },
+    { "name": "Transactions on Machine Learning Research (TMLR)", "type": "Journal", "scope": "An open-access journal with a review process focused on whether claims are supported by evidence.", "url": "https://jmlr.org/tmlr/", "checked": "2026-12-22" },
+    { "name": "Machine Learning", "type": "Journal", "scope": "A long-running Springer journal publishing research in machine learning and related areas.", "url": "https://link.springer.com/journal/10994", "checked": "2026-12-22" },
+    { "name": "IEEE TPAMI", "type": "Journal", "scope": "IEEE Transactions on Pattern Analysis and Machine Intelligence, a top journal for computer vision and pattern recognition.", "url": "https://www.computer.org/csdl/journal/tp", "checked": "2026-12-22" },
+    { "name": "Nature Machine Intelligence", "type": "Journal", "scope": "A Nature journal covering machine intelligence, robotics and AI with a broad scientific audience.", "url": "https://www.nature.com/natmachintell/", "checked": "2026-12-22" }
+  ],
+
+  "videos": [
+    {
+      "id": "qsH2ItlSqnU",
+      "title": "Intro to Machine Learning Lesson 1: How Models Work",
+      "channel": "Kaggle",
+      "stage": "Beginner",
+      "why": "A short, friendly first lesson that explains what a model is using a simple decision-tree example. Perfect if you have zero ML background.",
+      "url": "https://www.youtube.com/watch?v=qsH2ItlSqnU",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "EuBBz3bI-aA",
+      "title": "Machine Learning Fundamentals: Bias and Variance",
+      "channel": "StatQuest with Josh Starmer",
+      "stage": "Beginner",
+      "why": "Clear drawings explain overfitting, underfitting, bias and variance — the ideas you will meet in every ML paper and exam question.",
+      "url": "https://www.youtube.com/watch?v=EuBBz3bI-aA",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "aircAruvnKk",
+      "title": "But what is a neural network? | Deep learning chapter 1",
+      "channel": "3Blue1Brown",
+      "stage": "Beginner",
+      "why": "A beautiful visual tour of how a neural network recognises a handwritten digit. Watch before reading formal neural-network notes.",
+      "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "i_LwzRVP7bg",
+      "title": "Machine Learning for Everybody – Full Course",
+      "channel": "freeCodeCamp.org",
+      "stage": "Beginner",
+      "why": "A long hands-on course that walks you through Python ML libraries and real examples. Great as a first project companion.",
+      "url": "https://www.youtube.com/watch?v=i_LwzRVP7bg",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "UzxYlbK2c7E",
+      "title": "Lecture 1 | Machine Learning (Stanford)",
+      "channel": "Stanford",
+      "stage": "Intermediate",
+      "why": "Andrew Ng’s classic Stanford lecture introducing supervised learning, the cost function and gradient descent, with the maths shown clearly.",
+      "url": "https://www.youtube.com/watch?v=UzxYlbK2c7E",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "alfdI7S6wCY",
+      "title": "MIT Introduction to Deep Learning (2025) | 6.S191",
+      "channel": "Alexander Amini",
+      "stage": "Intermediate",
+      "why": "MIT’s fast-paced deep-learning lecture covers neural networks, computer vision and modern generative models in one sitting. Watch after you know basic ML.",
+      "url": "https://www.youtube.com/watch?v=alfdI7S6wCY",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "VMj-3S1tku0",
+      "title": "The spelled-out intro to neural networks and backpropagation: building micrograd",
+      "channel": "Andrej Karpathy",
+      "stage": "Intermediate",
+      "why": "Build a tiny neural-network library from scratch in Python and see exactly what training does behind the scenes. A confidence-building bridge from using libraries to understanding them.",
+      "url": "https://www.youtube.com/watch?v=VMj-3S1tku0",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "wjZofJX0v4M",
+      "title": "Transformers, the tech behind LLMs | Deep Learning Chapter 5",
+      "channel": "3Blue1Brown",
+      "stage": "Advanced",
+      "why": "A visual explanation of attention and transformers, the architecture inside modern language models. Watch before reading “Attention Is All You Need”.",
+      "url": "https://www.youtube.com/watch?v=wjZofJX0v4M",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "kCc8FmEb1nY",
+      "title": "Let's build GPT: from scratch, in code, spelled out.",
+      "channel": "Andrej Karpathy",
+      "stage": "Advanced",
+      "why": "Code a small language model step by step and see how training and text generation really work. Long, but worth it if you plan a generative-AI thesis.",
+      "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "zjkBMFhNj_g",
+      "title": "[1hr Talk] Intro to Large Language Models",
+      "channel": "Andrej Karpathy",
+      "stage": "Advanced",
+      "why": "A clear one-hour overview of how large language models are trained, used and made safer, and where the field is heading.",
+      "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "7xTGNNLPyMI",
+      "title": "Deep Dive into LLMs like ChatGPT",
+      "channel": "Andrej Karpathy",
+      "stage": "Research & real world",
+      "why": "A long, detailed explanation of how a modern chat assistant is built from pre-training to fine-tuning and reinforcement learning, and where its weaknesses come from.",
+      "url": "https://www.youtube.com/watch?v=7xTGNNLPyMI",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "P_fHJIYENdI",
+      "title": "AlphaFold - The Most Useful Thing AI Has Ever Done",
+      "channel": "Veritasium",
+      "stage": "Research & real world",
+      "why": "A documentary-style story of how AlphaFold predicted protein structures and why biologists care. Great for motivation before choosing an application area.",
+      "url": "https://www.youtube.com/watch?v=P_fHJIYENdI",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "NgaW_p7gsRc",
+      "title": "Ethics of AI Bias (full video)",
+      "channel": "MIT OpenCourseWare",
+      "stage": "Research & real world",
+      "why": "A university lecture on how AI systems can be biased and unfair, with examples and ways to think about fixing them. Ideal for your ethics and limitations sections.",
+      "url": "https://www.youtube.com/watch?v=NgaW_p7gsRc",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "0_M_syPuFos",
+      "title": "How AI Is Unlocking the Secrets of Nature and the Universe | Demis Hassabis | TED",
+      "channel": "TED",
+      "stage": "Research & real world",
+      "why": "A big-picture talk connecting AI to science, from protein folding to fundamental questions. Useful when you need to explain why ML matters to a general audience.",
+      "url": "https://www.youtube.com/watch?v=0_M_syPuFos",
+      "checked": "2026-12-22"
+    }
+  ],
+
+  "papers": [
+    {
+      "id": "jordan-mitchell-2015",
+      "title": "Machine learning: Trends, perspectives, and prospects",
+      "authors": "Michael I. Jordan, Tom M. Mitchell",
+      "year": 2015,
+      "venue": "Science",
+      "kind": "Survey",
+      "difficulty": "Beginner",
+      "url": "https://doi.org/10.1126/science.aaa8415",
+      "linkLabel": "DOI",
+      "summary": "A short, broad survey of machine learning written for a general scientific audience. It explains what ML is, how it moved from pattern recognition to a broader set of methods, and how it relates to statistics and computer science.",
+      "why": "The best first paper if you want the big picture in a few pages. It gives you the vocabulary and the map of the field before you dive into technical papers.",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "lecun-2015-deep-learning",
+      "title": "Deep learning",
+      "authors": "Yann LeCun, Yoshua Bengio, Geoffrey Hinton",
+      "year": 2015,
+      "venue": "Nature",
+      "kind": "Survey",
+      "difficulty": "Beginner",
+      "url": "https://doi.org/10.1038/nature14539",
+      "linkLabel": "DOI",
+      "summary": "A landmark review by three leaders of the field. It explains the key idea of deep learning (learning layered representations of data), surveys the main architectures for images, speech and language, and discusses why deep networks started working so well around that time.",
+      "why": "Read it to understand the story of deep learning from the people who shaped it. Many later papers and videos assume the ideas explained here.",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "barredo-arrieta-2020-xai",
+      "title": "Explainable Artificial Intelligence (XAI): Concepts, taxonomies, opportunities and challenges toward responsible AI",
+      "authors": "Alejandro Barredo Arrieta, Natalia Díaz-Rodríguez, Javier Del Ser, et al.",
+      "year": 2020,
+      "venue": "Information Fusion",
+      "kind": "Survey",
+      "difficulty": "Intermediate",
+      "url": "https://doi.org/10.1016/j.inffus.2019.12.012",
+      "linkLabel": "DOI",
+      "summary": "A wide survey of explainable AI: why complex models need explanations, how existing explanation methods can be grouped, and which open problems remain for building responsible AI systems.",
+      "why": "If your thesis asks users to trust or question model output, this gives you the concepts and a fair picture of what current explanation methods can and cannot do.",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "li-2020-federated-learning",
+      "title": "Federated Learning: Challenges, Methods, and Future Directions",
+      "authors": "Tian Li, Anit Kumar Sahu, Ameet Talwalkar, Virginia Smith",
+      "year": 2020,
+      "venue": "IEEE Signal Processing Magazine",
+      "kind": "Survey",
+      "difficulty": "Intermediate",
+      "url": "https://doi.org/10.1109/MSP.2020.2975749",
+      "linkLabel": "DOI",
+      "summary": "An accessible survey of federated learning: training a shared model across many devices or organisations while keeping the raw data local. It covers the main technical challenges (uneven data, limited communication, privacy) and research directions.",
+      "why": "Essential background for privacy-preserving ML ideas such as Gboard’s next-word prediction. Readable before you know much advanced maths.",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "chang-2024-llm-evaluation",
+      "title": "A Survey on Evaluation of Large Language Models",
+      "authors": "Yupeng Chang, Xu Wang, Jindong Wang, et al.",
+      "year": 2024,
+      "venue": "ACM Transactions on Intelligent Systems and Technology",
+      "kind": "Survey",
+      "difficulty": "Intermediate",
+      "url": "https://doi.org/10.1145/3641289",
+      "linkLabel": "DOI",
+      "summary": "A large survey of how researchers evaluate large language models across tasks such as question answering, reasoning, code generation and safety. It organises benchmarks, datasets and evaluation methods, and lists open challenges.",
+      "why": "If you want a generative-AI thesis about testing or comparing models, start here: it shows what has been measured and where gaps remain.",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "breiman-2001-random-forests",
+      "title": "Random Forests",
+      "authors": "Leo Breiman",
+      "year": 2001,
+      "venue": "Machine Learning",
+      "kind": "Key older paper",
+      "difficulty": "Intermediate",
+      "url": "https://doi.org/10.1023/A:1010933404324",
+      "linkLabel": "DOI",
+      "summary": "The original paper introducing random forests: many decision trees, each trained on a random sample of the data and random subsets of features, whose votes are combined. The paper explains why this works and shows strong accuracy on many datasets.",
+      "why": "Random forests are a go-to baseline for tabular data, and reading the original shows where their strengths and quirks come from. A sensible paper to reproduce as a practice project.",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "krizhevsky-2012-alexnet",
+      "title": "ImageNet Classification with Deep Convolutional Neural Networks",
+      "authors": "Alex Krizhevsky, Ilya Sutskever, Geoffrey E. Hinton",
+      "year": 2012,
+      "venue": "NeurIPS 2012 (reprint in Communications of the ACM, 2017)",
+      "kind": "Key older paper",
+      "difficulty": "Intermediate",
+      "url": "https://doi.org/10.1145/3065386",
+      "linkLabel": "DOI (CACM reprint)",
+      "summary": "This paper introduced AlexNet, a deep convolutional neural network that won the ImageNet 2012 image-classification challenge by a surprisingly large margin. It showed that deep networks trained on GPUs can learn powerful visual features directly from images.",
+      "why": "The paper that convinced much of computer science that deep learning had arrived. Reading it makes the CNN ideas concrete and shows how engineering choices (GPUs, data augmentation) mattered.",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "vaswani-2017-attention",
+      "title": "Attention Is All You Need",
+      "authors": "Ashish Vaswani, Noam Shazeer, Niki Parmar, et al.",
+      "year": 2017,
+      "venue": "NeurIPS 2017",
+      "kind": "Key older paper",
+      "difficulty": "Advanced",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "linkLabel": "arXiv",
+      "summary": "Introduces the Transformer, a network architecture built entirely on attention mechanisms instead of recurrence or convolution. It achieved strong translation results and became the foundation of modern language models.",
+      "why": "You cannot fully understand LLMs without knowing the transformer. The maths is dense, so watch a visual video first and read the paper with the diagrams beside you.",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "schwartz-2020-green-ai",
+      "title": "Green AI",
+      "authors": "Roy Schwartz, Jesse Dodge, Noah A. Smith, Oren Etzioni",
+      "year": 2020,
+      "venue": "Communications of the ACM",
+      "kind": "Recent",
+      "difficulty": "Beginner",
+      "url": "https://doi.org/10.1145/3381831",
+      "linkLabel": "DOI",
+      "summary": "An opinion piece arguing that AI research should measure and report the computational cost (dollars and energy) of its methods, not only accuracy, and that efficiency should count as a research contribution.",
+      "why": "Short, readable and highly relevant for students with limited computing. It gives you language to justify why small, efficient models are worth researching.",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "hu-2021-lora",
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "authors": "Edward J. Hu, Yelong Shen, Phillip Wallis, et al.",
+      "year": 2021,
+      "venue": "arXiv preprint",
+      "kind": "Recent",
+      "difficulty": "Advanced",
+      "url": "https://arxiv.org/abs/2106.09685",
+      "linkLabel": "arXiv",
+      "summary": "Proposes a way to adapt a large pre-trained language model to a new task by training only small extra matrices instead of updating all of its weights. This greatly reduces the memory and compute needed to fine-tune large models while keeping good performance.",
+      "why": "A key idea in efficient generative AI and a practical route for students who want to customise a model on limited hardware. Read after you know the basics of transformers.",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "zhao-2023-llm-survey",
+      "title": "A Survey of Large Language Models",
+      "authors": "Wayne Xin Zhao, Kun Zhou, Junyi Li, et al.",
+      "year": 2023,
+      "venue": "arXiv preprint",
+      "kind": "Recent",
+      "difficulty": "Intermediate",
+      "url": "https://arxiv.org/abs/2303.18223",
+      "linkLabel": "arXiv",
+      "summary": "A comprehensive survey of large language models: what they are, how they are pre-trained and adapted, how they can be used, and the main challenges around evaluation, safety and efficiency. It is long, so read the introduction and the sections most relevant to your question.",
+      "why": "A single organised starting point for a generative-AI thesis. Its reference list and open-challenges section are a goldmine for finding a narrow question.",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "zhu-2023-compression",
+      "title": "A Survey on Model Compression for Large Language Models",
+      "authors": "Xunyu Zhu, Jian Li, Yong Liu, et al.",
+      "year": 2023,
+      "venue": "arXiv preprint",
+      "kind": "Recent",
+      "difficulty": "Intermediate",
+      "url": "https://arxiv.org/abs/2308.07633",
+      "linkLabel": "arXiv",
+      "summary": "Surveys methods for making large language models smaller and faster, including pruning, quantisation and distillation, and compares how these methods trade accuracy against memory and speed.",
+      "why": "Useful if your thesis touches efficient AI or running models on modest hardware: it explains the main families of methods in one place.",
+      "checked": "2026-12-22"
+    }
+  ]
+}

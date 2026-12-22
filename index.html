@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CSE Research Map — find your thesis topic</title>
+  <meta name="description" content="A friendly guide for computer science students in Bangladesh: learn what research is, take an interest quiz, explore 24 CSE domains, read checked papers, watch matched videos and compare thesis topics in a shortlist.">
+  <meta name="theme-color" content="#5b35f5">
+  <script>
+    /* Set the saved theme before the page paints, so there is no flash. */
+    try {
+      var savedTheme = localStorage.getItem('crm-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+    } catch (e) { /* storage may be blocked; the system theme is used */ }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="#/home" aria-label="CSE Research Map, home">
+        <span class="brand-mark" aria-hidden="true">🧭</span>
+        <span class="brand-name">CSE Research <em>Map</em></span>
+      </a>
+      <nav class="mainnav" aria-label="Main">
+        <a href="#/home" data-nav="home">Home</a>
+        <a href="#/quiz" data-nav="quiz">Quiz</a>
+        <a href="#/domains" data-nav="domains">Explore</a>
+        <a href="#/shortlist" data-nav="shortlist">Shortlist <span class="nav-badge" id="nav-shortlist-count" hidden>0</span></a>
+      </nav>
+      <button class="icon-btn theme-btn" id="theme-toggle" type="button" aria-label="Switch colour theme">
+        <span id="theme-icon" aria-hidden="true">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div id="app">
+      <div class="wrap loading-box" role="status">
+        <p class="big-emoji" aria-hidden="true">🧭</p>
+        <p><strong>Loading your research map…</strong></p>
+        <p class="muted">If this message stays for more than a few seconds, open this folder in VS Code and run <code>index.html</code> with <strong>Live Server</strong>.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <p><strong>CSE Research Map</strong> · built for CSE students in Bangladesh who are choosing a thesis topic.</p>
+      <p class="muted small">Papers and videos are a hand-picked starting list, not every paper ever written. Every link on a finished guide was opened and checked by hand. Your quiz, progress, bookmarks and shortlist stay in this browser only (in <span title="A small storage box inside your web browser that remembers data on this device.">localStorage</span>).</p>
+    </div>
+  </footer>
+
+  <dialog id="topic-dialog" class="modal" aria-labelledby="topic-dialog-title">
+    <form id="topic-form" class="modal-card" novalidate>
+      <div class="modal-head">
+        <h2 id="topic-dialog-title">Add your own thesis topic</h2>
+        <button type="button" class="icon-btn" data-dialog-close aria-label="Close this window">✕</button>
+      </div>
+      <p class="muted small">Use this for an idea from your supervisor, a senior, or your own head. Unknown details can be left blank and filled in later.</p>
+      <label class="field">Topic title <span class="req" aria-hidden="true">*</span>
+        <input id="ct-title" name="title" required maxlength="140" placeholder="e.g. Bangla SMS spam classifier using a small dataset" autocomplete="off">
+      </label>
+      <div class="form-row">
+        <label class="field">Domain
+          <select id="ct-domain" name="domainId" required></select>
+        </label>
+        <label class="field">Difficulty
+          <select id="ct-difficulty" name="difficulty">
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate" selected>Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+        </label>
+      </div>
+      <div class="form-row">
+        <label class="field">Data needed
+          <input id="ct-data" name="data" maxlength="160" placeholder="e.g. 500 labelled SMS" autocomplete="off">
+        </label>
+        <label class="field">Time needed
+          <input id="ct-time" name="time" maxlength="60" placeholder="e.g. 10 weeks" autocomplete="off">
+        </label>
+      </div>
+      <label class="field">Tools
+        <input id="ct-tools" name="tools" maxlength="160" placeholder="e.g. Python, scikit-learn" autocomplete="off">
+      </label>
+      <label class="field">My note
+        <textarea id="ct-note" name="note" rows="2" maxlength="400" placeholder="Why it interests you, supervisor comments, questions to ask…"></textarea>
+      </label>
+      <p class="form-error" id="ct-error" role="alert" hidden></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-dialog-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save to shortlist</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="wrap noscript-note">
+      <p><strong>This site needs JavaScript.</strong> Please enable JavaScript in your browser and reload the page.</p>
+    </div>
+  </noscript>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

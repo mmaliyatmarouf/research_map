@@ -1,0 +1,826 @@
+{
+  "id": "sec",
+  "name": "Cybersecurity",
+  "emoji": "🔐",
+  "tags": ["code", "systems"],
+  "accent": "#dc2626",
+  "tagline": "Protecting systems, networks and data from attack.",
+  "checked": "2026-12-22",
+
+  "overview": {
+    "what": [
+      "Cybersecurity is the work of protecting computers, phones, accounts, networks and data from theft, damage or unauthorized access. You meet it every day, often without noticing: when a website shows a padlock, when a bank sends a one-time code, or when your phone warns you about a suspicious link. It also appears in the news when a fake text message steals someone’s mobile-money PIN (a short secret code), when a company leaks customer records, or when ransomware (a kind of malware, meaning harmful software) locks a hospital’s files and demands money.",
+      "Security researchers do more than “hack” things. Some hunt for vulnerabilities (weaknesses in software or setup) before criminals find them. Some build defences: encryption (scrambling data so only the right people can read it), authentication (checking who you really are), and monitoring of logs (automatic records of what a system did) for signs of trouble. Others study people and organisations: why warnings are ignored, how people understand privacy, and how laws and incentives change behaviour. Many projects mix all three.",
+      "Cybersecurity is not only a technical subject. It is also about people, law and ethics. In Bangladesh, many people share a phone with family members, send and receive money through mobile financial services (accounts attached to a mobile phone number), and get messages in Bangla that pretend to be from a bank, a shop or a government office. Phishing (fake messages designed to trick people into sharing passwords, PINs or money) is a daily risk. So is privacy loss when a phone is shared or personal data is collected without care. A security researcher must also know the limit: test only your own machines or legal practice labs, and never try to break into a real system without written permission.",
+      "The field is wide enough for different kinds of students. Some theses are hands-on coding projects, such as writing a script that flags suspicious login attempts. Some are measurement studies, such as counting how many local websites miss an important security setting. Some are surveys or interviews about how people recognise scams. Best of all, you do not need expensive equipment: an ordinary laptop, free tools and a small, legal lab are enough to start asking real research questions."
+    ],
+    "thesisLooksLike": "A typical cybersecurity thesis asks one narrow question, explains why it matters, and answers it using a safe lab experiment, a careful measurement, or an anonymous survey (a structured set of questions given to many people). For example: “How well do two free scanners find weaknesses in two deliberately vulnerable training apps running on my own laptop?” or “Which clues help university students in Bangladesh recognise a fake mobile-money text message?” You review a few papers, build a threat model (a structured list of what you are protecting and from whom), collect evidence carefully, follow safety and consent rules, and report what worked, what failed and what you cannot conclude.",
+    "likes": [
+      "You enjoy puzzles and asking “how could this be broken or misused, and how do we fix it?”",
+      "You are patient and careful, and you like detective work with logs, network packets or small clues.",
+      "You want to protect real people: classmates, family, small businesses and patients.",
+      "You are willing to follow strict legal and ethical rules, even when a shortcut looks tempting.",
+      "You enjoy at least one of these: building secure systems, testing apps in a lab, analysing data, or studying how people behave online."
+    ],
+    "dislikes": [
+      "You mainly want to break into real websites or accounts for excitement; that is illegal and is not what this guide teaches.",
+      "You dislike reading about ethics, consent and law; security work always includes them.",
+      "You want a thesis that is purely theoretical or purely social with no technical content at all; security usually mixes both.",
+      "You find careful documentation boring; security evidence must be repeatable and clearly written.",
+      "You expect one “cool hacker” tool to replace the basics of programming, networking and logical thinking."
+    ],
+    "glance": [
+      { "label": "Maths", "value": "Low to heavy (cryptography needs more; labs, surveys and usability need less)" },
+      { "label": "Coding", "value": "Moderate to heavy (mostly Python and small scripts)" },
+      { "label": "Hardware", "value": "An ordinary laptop; VirtualBox or localhost labs are enough (8 GB RAM helps)" },
+      { "label": "Time", "value": "6 months fits a focused project if you stay inside a small legal lab or survey" },
+      { "label": "Cost", "value": "Mostly free; paid certificates and courses are optional, not needed" }
+    ]
+  },
+
+  "prerequisites": [
+    {
+      "name": "Basic programming in Python (or willingness to learn)",
+      "why": "You will write short scripts to read logs, check web responses, analyse survey answers or run small lab tests. You need variables, loops, functions and the confidence to read an error message; you do not need to be an expert coder on day one."
+    },
+    {
+      "name": "How computers and the internet work at a beginner level",
+      "why": "You will keep meeting IP addresses (the numbers that identify computers on a network), ports (numbered doors on a computer), DNS (the internet’s name-to-address lookup) and HTTP (the request-and-reply language of web pages). Learn what they do as you go; you do not need a full networking course first."
+    },
+    {
+      "name": "Comfort with the command line and Linux basics",
+      "why": "Security tools often run in a terminal (a text window where you type commands). Practice moving between folders, installing free software, reading output and checking your network settings."
+    },
+    {
+      "name": "School algebra and logical thinking",
+      "why": "Most lab and survey projects need only careful counting and reasoning. Cryptography goes further, using modular arithmetic (clock-style arithmetic) and probability, so learn those step by step if your question needs them."
+    },
+    {
+      "name": "Careful reading and clear writing",
+      "why": "A security finding is only useful if someone else can understand and reproduce it. You will write risk explanations, lab reports, consent forms for surveys and an honest limitations section."
+    }
+  ],
+
+  "coreConcepts": [
+    { "term": "Cybersecurity", "explain": "The practice of protecting digital systems, networks and data from unauthorized access, harm or misuse. It includes prevention, detection, response and recovery." },
+    { "term": "Confidentiality, integrity and availability (the CIA triad)", "explain": "Three goals that security tries to balance. Confidentiality means only the right people can see the data. Integrity means the data stays correct and is not silently changed. Availability means the service keeps working when legitimate users need it. (It has nothing to do with the spy agency with the same initials.)" },
+    { "term": "Threat, vulnerability, exploit and risk", "explain": "A threat is something that could cause harm, such as an attacker or a flood. A vulnerability is a weakness that makes harm possible, such as an unpatched program or a weak password. An exploit is a method or program that abuses a vulnerability. Risk roughly combines how likely harm is with how bad it would be." },
+    { "term": "Attack surface", "explain": "Every place where an attacker could try to get in or influence a system: open network ports, login forms, file uploads, Wi-Fi, third-party apps and even helpful employees. Smaller attack surfaces are usually easier to defend." },
+    { "term": "Authentication and authorization", "explain": "Authentication is proving who you are, for example with a password, fingerprint or one-time code. Authorization is deciding what you are allowed to do once you are known, for example whether a student may read the exam results file." },
+    { "term": "Multi-factor authentication (MFA)", "explain": "Logging in with two or more different kinds of proof, such as something you know (a password) plus something you have (a phone or security key). Even if one factor is stolen, an attacker still needs the other." },
+    { "term": "Encryption", "explain": "Scrambling data with a key (a secret value) so that only someone with the right key can turn it back into readable form. Encryption protects data while it is being sent or stored." },
+    { "term": "Hashing and salting", "explain": "A hash is a one-way fingerprint of data: easy to compute, practically impossible to reverse. Websites should store hashes of passwords, not the passwords themselves. A salt is random extra data added before hashing so that two people with the same password do not get the same stored fingerprint." },
+    { "term": "Symmetric and public-key cryptography", "explain": "Symmetric encryption uses the same secret key to lock and unlock data. Public-key (also called asymmetric) cryptography gives each person a pair of keys: a public key anyone may see, and a private key kept secret. Someone can lock a message with your public key, and only your private key can open it." },
+    { "term": "Digital signature", "explain": "A value created with a private key that anyone can check with the matching public key. A valid signature shows who signed the data and that the data was not changed afterwards." },
+    { "term": "TLS and HTTPS", "explain": "TLS (Transport Layer Security) is the set of rules that encrypts and checks the identity of a connection between your browser and a website. HTTPS is ordinary web traffic (HTTP) carried inside TLS. The padlock in the address bar means HTTPS is in use; it does not prove that the website owners are honest." },
+    { "term": "Malware", "explain": "Software written to harm or spy on people. Common types include viruses (which attach to files and spread), worms (which spread by themselves across networks), trojans (which hide inside something that looks useful), spyware (which quietly steals information) and ransomware." },
+    { "term": "Phishing and social engineering", "explain": "Phishing is a fake message, website or call that pretends to be a trusted organisation to trick you into sharing passwords, PINs or money. Phishing by text message is called smishing; by phone call, vishing. Social engineering is the broader trick of manipulating people through trust, fear or urgency instead of breaking software." },
+    { "term": "Ransomware", "explain": "Malware that locks or encrypts files, or blocks a device, and demands payment to unlock them. Regular backups, quick patching and good incident response reduce the damage." },
+    { "term": "Denial-of-service (DoS) and DDoS", "explain": "A denial-of-service attack floods a service with junk requests so that real users cannot use it. A distributed denial-of-service (DDoS) attack does this from many infected machines at once, making it harder to block." },
+    { "term": "Botnet", "explain": "A network of infected computers or smart devices, called bots, that an attacker controls remotely. Botnets are used for DDoS attacks, spam, phishing and other crimes." },
+    { "term": "Firewall and intrusion detection system (IDS)", "explain": "A firewall filters network traffic, allowing or blocking it according to rules. An intrusion detection system (IDS) watches network traffic or a computer’s activity for suspicious patterns and raises alerts. A host-based IDS watches one machine; a network-based IDS watches traffic on a network." },
+    { "term": "Packet and packet analysis", "explain": "A packet is a small unit of data sent across a network. Protocols are agreed rules for communication, such as HTTP for web pages and DNS for looking up domain names. Packet analysis means capturing and inspecting packets (for example with Wireshark) to see what is really happening on the network." },
+    { "term": "Vulnerability scanning and penetration testing", "explain": "A vulnerability scanner automatically checks a system for known weaknesses and often produces many alerts, some of them wrong. Penetration testing (pentesting) is a human-led, authorised attempt to find and safely demonstrate weaknesses, carried out under a written agreement that sets the limits." },
+    { "term": "Web application weaknesses and the OWASP Top 10", "explain": "OWASP is a non-profit foundation that publishes a widely used awareness list of the top ten categories of web-app security risks. Examples include injection (a program treats untrusted input as commands or code), cross-site scripting (XSS — an attacker’s script runs inside another user’s browser) and broken access control (users can reach data or actions they should not)." },
+    { "term": "Access control and least privilege", "explain": "Access control is the set of rules deciding who may read, change or use a resource. Least privilege means giving each person or program only the smallest permissions needed for its task, so one stolen account cannot do unlimited damage." },
+    { "term": "Misconfiguration and patching", "explain": "Misconfiguration means leaving a system in an unsafe setup, such as default passwords, publicly open storage or debug pages visible on the internet. A patch is a software update that fixes a known bug or vulnerability; patching quickly closes doors that attackers already know about." },
+    { "term": "Zero trust", "explain": "“Never trust, always verify”: a security approach that checks every user and device each time they request access, instead of assuming that everything inside an office network is automatically safe." },
+    { "term": "Digital forensics and incident response", "explain": "A security incident is an event such as a break-in, data leak or ransomware infection. Digital forensics is collecting and studying digital evidence (logs, files, network captures) in a way that keeps it trustworthy. Incident response is the organised plan for handling an incident: prepare, detect, contain the damage, remove the cause, recover and learn." },
+    { "term": "Usable security and privacy", "explain": "The study of how to make safe choices easy and natural for real people: password advice people can follow, warnings people actually understand, and privacy controls that respect shared phones, local languages and low incomes." },
+    { "term": "Threat model", "explain": "A structured summary of what you are protecting (assets), who might attack or what might go wrong, which weaknesses exist, and which defences matter most. A simple threat model keeps a security project focused and honest." },
+    { "term": "Responsible disclosure", "explain": "Reporting a security weakness privately to the organisation that owns the system and giving it a fair chance to fix the problem before any details are made public. It is the ethical and usually legal way to handle an accidental discovery." }
+  ],
+
+  "realExamples": [
+    {
+      "title": "Stuxnet: malware that damaged physical equipment",
+      "text": "Stuxnet was a highly complex piece of malware discovered in 2010. Unlike ordinary viruses, it targeted industrial control systems (computers that monitor and control machinery) and was designed to physically damage its target. Ralph Langner’s 2011 analysis explained why Stuxnet was a turning point: security was no longer only about stolen data, but about machines in the physical world.",
+      "links": [
+        { "label": "Stuxnet: Dissecting a Cyberwarfare Weapon (IEEE Security & Privacy, 2011)", "url": "https://doi.org/10.1109/MSP.2011.67" }
+      ]
+    },
+    {
+      "title": "Heartbleed: one small bug, much of the secure web exposed",
+      "text": "In April 2014, a bug in OpenSSL (the open-source encryption library used by many web servers) let attackers read protected memory from vulnerable servers. That memory could contain passwords, cookies or secret keys. A measurement study presented at the Internet Measurement Conference estimated that 24–55% of popular HTTPS sites were vulnerable at some point, and tracked how slowly the patch spread.",
+      "links": [
+        { "label": "The Matter of Heartbleed (IMC, 2014)", "url": "https://doi.org/10.1145/2663716.2663755" },
+        { "label": "Heartbleed Bug official explanation", "url": "https://heartbleed.com/" }
+      ]
+    },
+    {
+      "title": "WannaCry: ransomware that shut down hospitals",
+      "text": "In May 2017, the WannaCry ransomware spread across the world, using an exploit called EternalBlue against unpatched Windows systems. The UK National Audit Office reported that more than 200,000 computers in at least 100 countries were affected, and that at least 80 of the 236 NHS trusts in England were infected or disrupted. The incident showed how a missing security update can turn into a health-care emergency.",
+      "links": [
+        { "label": "Investigation: WannaCry cyber attack and the NHS (NAO, 2017)", "url": "https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/" },
+        { "label": "Microsoft Security Bulletin MS17-010 (the patch)", "url": "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010" }
+      ]
+    },
+    {
+      "title": "Mirai: a botnet built from everyday smart devices",
+      "text": "In late 2016, the Mirai botnet (a network of infected devices under one controller) took over internet-connected cameras, video recorders and other smart devices, largely by trying common default usernames and passwords. It peaked at about 600,000 infections and launched massive distributed denial-of-service (DDoS — flooding a target from many machines) attacks. The USENIX Security 2017 paper showed how simple attacks on cheap devices can threaten major internet services.",
+      "links": [
+        { "label": "Understanding the Mirai Botnet (USENIX Security, 2017)", "url": "https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/antonakakis" }
+      ]
+    },
+    {
+      "title": "Shared phones and biometric SIM registration: privacy research in Bangladesh",
+      "text": "Two 2017 studies show why security in Bangladesh cannot be copied from textbooks. A qualitative study (research that explores people’s experiences in depth) with 72 participants found that families share mobile phones out of economic need and social custom, creating privacy tensions, especially for women. Another study, using a three-month ethnography (long-term observation) and a survey of 606 people, examined mandatory biometric registration (collecting fingerprints and other body data) for mobile SIM cards and found concerns about identity, ownership and trust. Both show how local context shapes what “security” and “privacy” mean.",
+      "links": [
+        { "label": "Digital Privacy Challenges with Shared Mobile Phone Use in Bangladesh (2017)", "url": "https://doi.org/10.1145/3134652" },
+        { "label": "Privacy, Security, and Surveillance in the Global South (CHI, 2017)", "url": "https://doi.org/10.1145/3025453.3025961" }
+      ]
+    }
+  ],
+
+  "tools": [
+    { "name": "VirtualBox", "use": "Free software for running a virtual machine (VM — a whole computer inside a window on your own computer). VMs keep practice labs separate from your normal files and let you undo mistakes with a snapshot.", "url": "https://www.virtualbox.org/" },
+    { "name": "Kali Linux", "use": "A free Linux distribution (an operating system) that comes with many security tools. Run it inside a VM for learning, and use its tools only on your own lab.", "url": "https://www.kali.org/" },
+    { "name": "TryHackMe", "use": "A learning website with guided, legal security lessons and browser-based labs. Many rooms are free; some need a paid subscription.", "url": "https://tryhackme.com/" },
+    { "name": "Wireshark", "use": "Captures and shows the packets (small pieces of data) travelling on a network. Use it on your own lab network or your own traffic.", "url": "https://www.wireshark.org/" },
+    { "name": "Nmap", "use": "A free tool that lists which ports (network doors) are open on a computer. Use it only on your own machines or lab VMs, never on someone else’s network.", "url": "https://nmap.org/" },
+    { "name": "OWASP ZAP", "use": "A free, open-source web security scanner and proxy (a tool that can inspect and change web requests). Point it only at localhost or apps in your own lab.", "url": "https://www.zaproxy.org/" },
+    { "name": "Burp Suite Community Edition", "use": "A popular web proxy for inspecting HTTP traffic between your browser and a training app. The Community Edition is free; use it only on systems you own or have written permission to test.", "url": "https://portswigger.net/burp/communitydownload" },
+    { "name": "OWASP Juice Shop", "use": "An intentionally insecure modern web shop that you run locally to practise finding and fixing common web weaknesses. Free and open source.", "url": "https://owasp.org/www-project-juice-shop/" },
+    { "name": "DVWA", "use": "Damn Vulnerable Web Application: a deliberately insecure web app (built with the PHP language and MySQL database) that you run in your own VM to practise basic web testing and fixes.", "url": "https://github.com/digininja/DVWA" },
+    { "name": "CyberChef", "use": "A free browser tool for decoding, encoding and inspecting data (for example Base64 or hex, which are ways of writing data as text) without installing anything.", "url": "https://gchq.github.io/CyberChef/" },
+    { "name": "CryptoHack", "use": "Free interactive puzzles that teach cryptography step by step, from simple ciphers to modern public-key ideas.", "url": "https://cryptohack.org/" },
+    { "name": "Python", "use": "A friendly programming language for small scripts that parse logs, check web responses, analyse survey data or test your own detectors.", "url": "https://www.python.org/" }
+  ],
+
+  "roadmap": [
+    {
+      "id": "stage-1",
+      "stage": "Weeks 1–3",
+      "duration": "3 weeks · about 5–7 hours a week",
+      "title": "Security basics and your first safe lab",
+      "learn": [
+        "The three security goals — confidentiality (keeping secrets), integrity (keeping data correct) and availability (keeping services usable) — and how they can pull against each other.",
+        "Threats, vulnerabilities, exploits and risk, using everyday examples such as weak passwords, fake text messages and unpatched apps.",
+        "Authentication (proving who you are) versus authorization (what you may do), and why multi-factor authentication helps.",
+        "How data moves on a network: IP addresses, ports, DNS and the basic idea of HTTP requests and responses.",
+        "The strict safety rule: test only your own computer, your own virtual machines (VMs) or legal practice labs — never real websites, networks or accounts.",
+        "How to set up an isolated lab with VirtualBox or a local browser app, and keep notes of every change."
+      ],
+      "build": "Create a safe local lab: install VirtualBox and a beginner-friendly Linux VM, or run an intentionally vulnerable training app such as OWASP Juice Shop locally. Write a one-page “lab safety card” explaining what you will test, what you will never touch, and the three security goals your lab app should protect."
+    },
+    {
+      "id": "stage-2",
+      "stage": "Weeks 4–8",
+      "duration": "5 weeks · about 6–8 hours a week",
+      "title": "Think like a defender: web, network and logs",
+      "learn": [
+        "What happens when you visit a website: HTTP methods, headers, cookies and sessions (how a site remembers you between requests).",
+        "Common web weaknesses at a high level: injection, cross-site scripting (XSS), broken access control and security misconfiguration — and the OWASP Top 10 awareness list.",
+        "How HTTPS/TLS and password hashing protect data, and why storing passwords as plain text is dangerous.",
+        "Capture and inspect traffic from your own lab with Wireshark, and understand ports, connections and packets.",
+        "Read a simple log file, such as a web server access log, and spot repeated failed logins or strange requests.",
+        "Write a short Python script that parses dummy log lines, counts failed attempts and flags suspicious patterns."
+      ],
+      "build": "In your local training app, find and document three to five weaknesses. For each one, record evidence, a plain-English explanation, a simple severity estimate and a concrete fix. Then write a small Python script that reads a CSV of dummy login attempts (generated by you) and flags an IP address with many failures in a short time. Run it only on your own dummy data and show the output."
+    },
+    {
+      "id": "stage-3",
+      "stage": "Weeks 9–16+",
+      "duration": "8+ weeks · this is where a thesis question begins",
+      "title": "From lab skills to a small research question",
+      "learn": [
+        "Read one survey paper from this guide: start with the abstract (the short summary), figures and conclusion, then the method.",
+        "Form a narrow, answerable question and write a simple threat model: what are you protecting, from whom, and what would count as success?",
+        "Choose a method that fits your question: a controlled lab experiment, a measurement study, or an anonymous survey or interview with informed consent.",
+        "Find and use public research datasets responsibly: check the licence, avoid personal data, and never run real malware on your laptop.",
+        "Basic statistics for security experiments: counts, rates, false positives (wrong alarms) and false negatives (missed attacks).",
+        "Responsible disclosure and research ethics: do not publish a real weakness before the owner has a fair chance to fix it, and get ethics approval before studies with people."
+      ],
+      "build": "Pick one narrow question and write a one-page mini-proposal. For example: “How well do two free scanners detect weaknesses in two local training apps?” or “Which clues help Bangladeshi university students recognise a fake mobile-money text message?” Describe your method, data, tools, safety steps, ethics and limitations, and ask your supervisor for feedback before you collect anything."
+    }
+  ],
+
+  "practiceProject": {
+    "id": "project",
+    "title": "Audit a deliberately vulnerable app in your own safe lab",
+    "goal": "Set up an intentionally vulnerable training app that runs only on your own computer, find and document a few weaknesses with evidence and fixes, and test one small defensive Python script on data you generate yourself. This proves you can work safely and think like a defender. It is not your thesis; it is your warm-up.",
+    "time": "10–14 hours",
+    "level": "Beginner",
+    "youNeed": [
+      "A laptop with at least 4 GB RAM (8 GB is more comfortable)",
+      "VirtualBox (free) and an Ubuntu or Kali Linux virtual machine, or Docker Desktop for a local container",
+      "A local copy of an intentionally vulnerable training app: OWASP Juice Shop or DVWA, run only on localhost or inside your own VM",
+      "OWASP ZAP or Burp Suite Community Edition (both free to start)",
+      "Python 3 and a notebook or logbook",
+      "A written safety rule: only test localhost or your own isolated VM; never scan or attack any other website, network or account; use only fake logins and no personal data"
+    ],
+    "steps": [
+      { "title": "Build your safety bubble. ", "text": "Install VirtualBox and a Linux VM, or start OWASP Juice Shop locally with Docker or Node.js. Keep the lab on localhost or a host-only VM network (a network that never touches the outside internet). Open the app in your browser and write down the exact address, version and date." },
+      { "title": "Learn the app as a user. ", "text": "Create a fake account with a dummy email address and password. Browse the shop or forms, note every place where you can log in, search, upload or post text, and list what an attacker might want: user data, admin access or hidden pages." },
+      { "title": "Look for clues by hand first. ", "text": "Using your browser’s developer tools (the built-in panel that shows a page’s HTML, cookies and network requests), check login behaviour, page sources and cookies. Write down two or three things that look unsafe, with a screenshot or copied response as evidence." },
+      { "title": "Scan only the local address. ", "text": "Open OWASP ZAP and scan only the local address of your training app. Pick alerts marked medium or high and check each one by hand. Scanner alerts can be wrong, so keep only findings you can reproduce and explain." },
+      { "title": "Write a finding card for each weakness. ", "text": "For three to five findings, write what the weakness is in plain English, the evidence, why it matters, who could be affected, a simple severity (low, medium or high) and a concrete fix (for example, use parameterised queries, add a security header or remove default passwords). Match each one to the closest OWASP Top 10 category." },
+      { "title": "Test a small Python script and say what you learned. ", "text": "Create a CSV of dummy login attempts (for example, 60 rows with a time, a username and an IP address from your own test). Write a Python script that flags any IP address with five or more failed attempts within two minutes. Run it, count true alarms and false alarms, and finish with a five-sentence summary of what you found and what you could not test safely." }
+    ],
+    "learn": [
+      "How to set up and keep an isolated, legal practice lab.",
+      "How to turn scanner noise into evidence-based findings with fixes.",
+      "How web pages, cookies, HTTP requests and access control fail in practice.",
+      "How to write a small defensive script and measure its false alarms.",
+      "How to write a clear, honest security report without exposing anyone to real harm."
+    ]
+  },
+
+  "subfields": [
+    {
+      "id": "cryptography",
+      "name": "Cryptography and secure communication",
+      "explain": "Cryptography is the science of protecting information using mathematics: keeping messages secret (encryption), checking that data was not changed (integrity), and proving who sent something (digital signatures). It is not only about secret codes for spies; every HTTPS padlock and every hashed password uses it. Some cryptography theses are mathematical, while others build, measure or test real implementations on a laptop. For a first thesis, focus on a small, measurable question and use toy or public data — never real passwords or private messages.",
+      "topics": [
+        {
+          "id": "crypto-cipher-leaks",
+          "title": "How much information leaks from simple classical ciphers on Bangla and English text?",
+          "difficulty": "Beginner",
+          "data": "Public-domain or self-written text samples in Bangla and English (no personal data)",
+          "tools": "Python, CyberChef",
+          "time": "6–8 weeks",
+          "why": "Classical ciphers (old, simple scrambling rules such as Caesar or substitution ciphers) are easy to implement. Comparing letter patterns in two languages gives a clear, honest measurement without advanced maths, and teaches why modern encryption must hide patterns, not just words."
+        },
+        {
+          "id": "crypto-password-hashing",
+          "title": "How do password-hashing methods compare on speed and memory on a cheap laptop?",
+          "difficulty": "Intermediate",
+          "data": "Synthetic test passwords generated by a script (for example, 1,000 random strings), never real user passwords",
+          "tools": "Python, hashlib, bcrypt or Argon2 library",
+          "time": "10–12 weeks",
+          "why": "Hashing is a core defence for stored passwords. Measuring how slow different methods and settings are on low-cost hardware gives practical advice for local app developers and teaches you to balance security against usability."
+        }
+      ],
+      "findMore": [
+        { "label": "Google Scholar: cryptography survey password hashing", "url": "https://scholar.google.com/scholar?q=cryptography+survey+password+hashing" },
+        { "label": "arXiv: cryptography and password hashing", "url": "https://arxiv.org/search/?searchtype=all&query=cryptography+password+hashing" }
+      ]
+    },
+    {
+      "id": "network-security",
+      "name": "Network security and intrusion detection",
+      "explain": "Network security is about protecting data as it moves between computers and spotting attacks in time. Intrusion detection systems (IDSs) watch network traffic or system logs for signs of trouble and raise alerts, while firewalls decide which traffic to allow. Researchers study how to detect attacks with fewer false alarms, how attackers move through networks, and how new devices such as smart-home sensors change the picture. A thesis can use your own small lab network, public datasets or carefully designed simulations; it never needs to touch someone else’s network.",
+      "topics": [
+        {
+          "id": "net-lab-detector",
+          "title": "Can a simple Python rule detector spot a port scan on your own lab network?",
+          "difficulty": "Beginner",
+          "data": "Packet captures and connection logs from your own isolated lab VMs only (for example, normal browsing inside the lab versus a scan you run against your own VM)",
+          "tools": "VirtualBox, Wireshark, Python",
+          "time": "8–10 weeks",
+          "why": "A port scan (checking which network doors are open on a machine) is easy to simulate legally against your own VM. Counting connections per second and distinct ports makes a clear, explainable detector that you can evaluate with honest false-alarm numbers."
+        },
+        {
+          "id": "net-ids-datasets",
+          "title": "Do published machine-learning results on public intrusion-detection datasets hold up under a fair, simple baseline?",
+          "difficulty": "Intermediate",
+          "data": "A public research dataset such as NSL-KDD or CICIDS2017, used under its licence (check that your chosen dataset is still available and permitted for research)",
+          "tools": "Python, pandas, scikit-learn",
+          "time": "10–12 weeks",
+          "why": "Intrusion-detection papers often report very high accuracy. Re-running a simple baseline (for example logistic regression or a decision tree) with a careful train/test split teaches you to question data leakage and compare methods fairly."
+        }
+      ],
+      "findMore": [
+        { "label": "Google Scholar: intrusion detection systems survey", "url": "https://scholar.google.com/scholar?q=intrusion+detection+systems+survey" },
+        { "label": "arXiv: intrusion detection and network security", "url": "https://arxiv.org/search/?searchtype=all&query=intrusion+detection+network+security" }
+      ]
+    },
+    {
+      "id": "web-application-security",
+      "name": "Web and application security",
+      "explain": "Web application security studies how websites and web apps can be attacked and defended. When you log in, post a comment or pay online, your browser sends requests to a server; if the server trusts that input too much, an attacker can read other users’ data, change records or run harmful code in a browser. Most beginner practice happens in deliberately vulnerable training apps that you run on your own machine, because testing a real website without written permission is illegal and can harm people. Research questions compare tools, measure how well developers fix bugs, or evaluate safer designs.",
+      "topics": [
+        {
+          "id": "web-lab-audit",
+          "title": "Which common web weaknesses appear in a local training app, and how should each be fixed?",
+          "difficulty": "Beginner",
+          "data": "Your own local copy of OWASP Juice Shop or DVWA, with fake accounts only",
+          "tools": "VirtualBox or Docker, OWASP ZAP, a web browser",
+          "time": "6–8 weeks",
+          "why": "Deliberately vulnerable apps exist exactly for this kind of learning. A clear report that explains each weakness, the evidence, the impact and the fix is a strong first portfolio piece and a safe rehearsal for research."
+        },
+        {
+          "id": "web-scanners",
+          "title": "How well do free scanners find real weaknesses in two intentionally vulnerable web apps?",
+          "difficulty": "Intermediate",
+          "data": "Local instances of OWASP Juice Shop and DVWA on your own machine; findings checked by hand",
+          "tools": "OWASP ZAP, Burp Suite Community Edition, Python, a spreadsheet",
+          "time": "10–12 weeks",
+          "why": "Scanners produce many alerts, including false alarms. Measuring how well they work on apps with known weaknesses is a focused, fair comparison that needs no real target and teaches careful evidence checking."
+        }
+      ],
+      "findMore": [
+        { "label": "Google Scholar: web application security vulnerabilities survey", "url": "https://scholar.google.com/scholar?q=web+application+security+vulnerabilities+survey" },
+        { "label": "arXiv: web application security and vulnerability detection", "url": "https://arxiv.org/search/?searchtype=all&query=web+application+security+vulnerability+detection" }
+      ]
+    },
+    {
+      "id": "malware-analysis",
+      "name": "Malware analysis and reverse engineering",
+      "explain": "Malware analysis is the study of harmful software: what it does, how it spreads, how to recognise it and how to stop it. Static analysis inspects a file without running it (looking at its structure, readable text and fingerprint), while dynamic analysis runs it inside a safely isolated virtual machine and observes what happens. Reverse engineering means working backwards from a finished program to understand how it was built and what it does. Real malware can damage files, steal data and spread to other machines, so beginners should start with harmless toy programs, public research datasets of extracted features, or specially designed legal training samples — never an unknown sample from a download site on an ordinary laptop.",
+      "topics": [
+        {
+          "id": "malware-toy",
+          "title": "What can static analysis reveal about a harmless “toy” program you build yourself?",
+          "difficulty": "Beginner",
+          "data": "A small program you compile from your own source code in an isolated VM, plus its hash and readable strings — not real malware",
+          "tools": "VirtualBox, a text editor and compiler, Python, CyberChef",
+          "time": "6–8 weeks",
+          "why": "By building a harmless program with obvious features (such as a message string or a file read), you learn what file headers, hashes, strings and indicators of compromise (IOCs — clues that help identify an attack) look like, without any risk."
+        },
+        {
+          "id": "malware-features",
+          "title": "How well can simple file features separate malicious from benign programs in a public research dataset?",
+          "difficulty": "Advanced",
+          "data": "A public, licence-checked research dataset of already-extracted file features (no live malware is run or downloaded by you)",
+          "tools": "Python, pandas, scikit-learn",
+          "time": "12+ weeks",
+          "why": "Using pre-extracted features (for example file size, section counts or imported function names) avoids handling live malware and lets you focus on careful evaluation, class imbalance (when one class is much rarer) and honest limitations."
+        }
+      ],
+      "findMore": [
+        { "label": "Google Scholar: malware analysis survey", "url": "https://scholar.google.com/scholar?q=malware+analysis+survey" },
+        { "label": "arXiv: malware analysis and detection", "url": "https://arxiv.org/search/?searchtype=all&query=malware+analysis+detection" }
+      ]
+    },
+    {
+      "id": "forensics-incident-response",
+      "name": "Digital forensics and incident response",
+      "explain": "Digital forensics is the careful collection and analysis of digital evidence after a security incident (an event such as a break-in, data leak or ransomware infection). Incident response is the plan for what to do when something goes wrong: prepare, detect, contain, remove, recover and learn. Investigators reconstruct a timeline from logs, network captures and file records while keeping the evidence intact and documenting every step. For a thesis you can simulate incidents in your own virtual lab and build or test small tools for logs and timelines — no real victim data needed.",
+      "topics": [
+        {
+          "id": "forensics-timeline",
+          "title": "Can you reconstruct a clear attack timeline from logs generated in your own virtual lab?",
+          "difficulty": "Beginner",
+          "data": "Logs and file records you create in a VM lab after harmless simulated events (for example, several failed logins followed by a normal login)",
+          "tools": "VirtualBox, Python, a spreadsheet",
+          "time": "6–8 weeks",
+          "why": "Building a timeline is the heart of forensic thinking: tiny clues from different sources must fit together. A small, fully documented lab keeps the work legal and gives you a reusable method."
+        },
+        {
+          "id": "forensics-log-detector",
+          "title": "How many false alarms does a simple login-anomaly detector produce on realistic lab logs?",
+          "difficulty": "Intermediate",
+          "data": "Synthetic or VM-generated logs with labelled normal and suspicious login patterns (no real usernames or passwords)",
+          "tools": "Python, pandas, basic statistics, VirtualBox",
+          "time": "10–12 weeks",
+          "why": "Log-based detection is widely used and easy to test in a lab. Measuring both missed attacks and false alarms, and explaining the trade-off, is a core security-research skill."
+        }
+      ],
+      "findMore": [
+        { "label": "Google Scholar: digital forensics and incident response survey", "url": "https://scholar.google.com/scholar?q=digital+forensics+incident+response+survey" },
+        { "label": "arXiv: digital forensics and incident response", "url": "https://arxiv.org/search/?searchtype=all&query=digital+forensics+incident+response" }
+      ]
+    },
+    {
+      "id": "usable-security",
+      "name": "Usable security, privacy and online fraud in Bangladesh",
+      "explain": "Usable security and privacy is the human side of cybersecurity: how people understand warnings, choose passwords, share phones, respond to scam messages and protect their personal information. A system can be technically strong and still fail if people cannot use it or do not trust it. This subfield uses surveys, interviews, usability tests and sometimes small technical measurements. It is especially important in Bangladesh, where shared phones, mobile financial services and Bangla-language scam messages are everyday realities. Research with people requires informed consent (participants clearly understand and freely agree), anonymity and ethics approval from your department; never collect real passwords, PINs or account details.",
+      "topics": [
+        {
+          "id": "usable-mfs-phishing",
+          "title": "Which clues help university students in Bangladesh spot a fake mobile-money text message?",
+          "difficulty": "Intermediate",
+          "data": "An anonymous survey using made-up example messages, collected only with consent and ethics approval; store no phone numbers, PINs or account details",
+          "tools": "A survey tool approved by your department, a spreadsheet, Python or basic statistics",
+          "time": "10–12 weeks",
+          "why": "Mobile financial services are used widely in Bangladesh, and fraudulent messages are a real risk. Testing recognition of clearly fake examples (without sending real phishing messages) yields practical, locally useful findings."
+        },
+        {
+          "id": "usable-shared-phone-privacy",
+          "title": "How do students who share a phone manage their privacy, and what help do they want?",
+          "difficulty": "Beginner",
+          "data": "Anonymous survey answers or short interviews with consent and ethics approval; do not inspect anyone’s actual device or messages",
+          "tools": "Questionnaire or interview guide, spreadsheet, simple charts",
+          "time": "8–10 weeks",
+          "why": "Shared phone use is common in Bangladesh, and earlier research found real privacy tensions. A small, respectful study can inform better privacy features and awareness materials for your campus."
+        }
+      ],
+      "findMore": [
+        { "label": "Google Scholar: usable security and privacy in Bangladesh", "url": "https://scholar.google.com/scholar?q=usable+security+privacy+Bangladesh" },
+        { "label": "arXiv: usable security and privacy", "url": "https://arxiv.org/search/?searchtype=all&query=usable+security+privacy" }
+      ]
+    }
+  ],
+
+  "futureDirections": [
+    "Security of AI systems: as large language models (LLMs — text systems such as chatbots) and AI agents become common, researchers are studying prompt injection (tricking a model with hidden instructions in its input), data leakage, and how to test these systems reliably.",
+    "Privacy-preserving and usable data protection: helping apps and digital government services collect less personal data, explain how it is used, and give people controls they can actually understand — especially on shared phones and in Bangla.",
+    "IoT and critical-infrastructure security: cheap internet-connected devices in homes, farms, clinics and power systems are often hard to update and easy to hijack, so secure design and monitoring remain urgent.",
+    "Human-centred security in low-resource and multilingual settings: stopping scams in Bangla, protecting mobile-money users, and designing warnings that work for people with low literacy or limited data.",
+    "Automated vulnerability discovery: fuzzing (automatically feeding a program huge amounts of unexpected input to find crashes) and AI-assisted tools can find bugs faster, but researchers must reduce false alarms and help developers fix the right things.",
+    "Software supply-chain security: modern programs depend on many outside libraries and tools, so one infected dependency can affect thousands of apps. Research studies how to verify and trust this chain.",
+    "Post-quantum cryptography: future quantum computers (machines that use quantum physics to calculate in new ways) could break some current public-key methods, so researchers are designing and testing new encryption that resists both ordinary and quantum attacks."
+  ],
+
+  "openProblems": [
+    "How can security tools and advice work for ordinary people in low-resource settings — for example mobile-money users on shared phones — instead of only for experts?",
+    "How can we measure the real-world security of mobile financial services and digital government systems without collecting or exposing people’s private data?",
+    "What practical defences reduce prompt injection, data leakage and other attacks on LLM-powered systems while keeping false alarms low enough to be useful?",
+    "How should small organisations, clinics and hospitals in Bangladesh prioritise patching, backups and staff training when money and IT staff are limited?",
+    "How can intrusion-detection systems reduce alert fatigue (too many warnings, so real attacks get missed) and explain their alerts clearly to human defenders?",
+    "How do we secure long-lived IoT devices that are cheap, rarely updated and often shipped with default passwords?",
+    "How can organisations move to post-quantum cryptography without breaking existing systems or introducing new implementation bugs?"
+  ],
+
+  "ethicsConcerns": [
+    "Stay legal: never scan, test or attack a system you do not own or lack written permission to test. In course projects, use isolated labs, localhost or legal training platforms.",
+    "Do not handle live malware or real stolen data on your personal machine. Use harmless toy programs, public research datasets or supervised legal labs.",
+    "For surveys and interviews, get informed consent and ethics approval, explain the purpose in plain language, anonymise responses and never collect real passwords, PINs or account details.",
+    "If you accidentally find a real weakness, do not exploit it or post it online. Report it privately to the owner (responsible disclosure) and tell your supervisor; follow the law.",
+    "Think about dual use: a tool or technique that helps defend a system can also help attackers. State the defensive purpose of your work and avoid publishing detailed attack recipes against real targets.",
+    "Do not overclaim: results from a toy app, a small survey or an old public dataset do not automatically apply to banks, hospitals or the whole country. State your limitations clearly.",
+    "Avoid fear-based or victim-blaming language in phishing and privacy studies. Scams are crimes; users are not foolish for being tricked.",
+    "Cite sources and datasets, follow their licences, keep honest logs, and report negative results instead of hiding them."
+  ],
+
+  "practicalTips": [
+    "Write a “scope and permission” paragraph before you run any tool: what you will touch, on which machine, and what you will never touch.",
+    "Take a snapshot of your VM before installing or changing anything, and revert to it when you finish, so your lab stays clean and repeatable.",
+    "Use only fake accounts, fake passwords and made-up data in your lab. Never put your own real accounts or your friends’ data at risk.",
+    "Keep a logbook with exact commands, timestamps, tool versions and screenshots. In security, evidence that cannot be reproduced is not very useful.",
+    "Prefer one careful comparison to trying ten tools. Report both false positives and false negatives, not just the best-looking result.",
+    "Get ethics approval early for surveys or interviews, and pilot your questions with a few classmates before sharing the survey widely.",
+    "Read security papers in passes: first the abstract, figures and conclusion; then the method and evaluation; leave heavy proofs for later if you need them.",
+    "Ask your supervisor about departmental rules and lab facilities, and never test university, government or bank systems without written permission."
+  ],
+
+  "quizCaveats": {
+    "lowTime": "A one-semester cybersecurity thesis is possible if you stay small: a local lab audit, a careful comparison of two scanners or detectors, or a short survey. Avoid collecting large datasets, building hardware labs or trying to cover every security topic.",
+    "basicLaptop": "Most beginner projects run on an ordinary laptop with free tools. Virtual machines need RAM, so use one lightweight VM at a time, or run a local app such as OWASP Juice Shop with Node.js or Docker instead of a full VM.",
+    "lowMaths": "You do not need advanced maths for many security topics: web audits, log analysis, policy and usable-security surveys need little beyond school algebra and statistics. Cryptography and machine-learning security use more maths, so choose those only if you enjoy it or can learn it step by step.",
+    "lowCoding": "You can start in security even if coding is not your strength yet: legal labs, checklists and human-centred studies need less programming. For technical projects, expect to learn Python basics and the command line; pairing with a classmate or following a gentle course first can help you catch up."
+  },
+
+  "people": [
+    {
+      "name": "Ron Rivest",
+      "role": "Cryptographer and computer scientist, MIT",
+      "contribution": "Co-inventor of the RSA public-key cryptosystem (1978) with Adi Shamir and Leonard Adleman. RSA made it practical to share a public key for encryption and digital signatures, and it is still taught in every security course.",
+      "link": { "label": "Official page, MIT", "url": "https://people.csail.mit.edu/rivest/" },
+      "checked": "2026-12-22"
+    },
+    {
+      "name": "Martin Hellman",
+      "role": "Cryptographer and professor emeritus, Stanford University",
+      "contribution": "Co-author of the 1976 paper “New Directions in Cryptography” with Whitfield Diffie. It introduced public-key cryptography, a key idea behind secure websites, messaging and digital signatures.",
+      "link": { "label": "Profile, Stanford University", "url": "https://profiles.stanford.edu/martin-hellman" },
+      "checked": "2026-12-22"
+    },
+    {
+      "name": "Dorothy Denning",
+      "role": "Computer scientist, Naval Postgraduate School",
+      "contribution": "A pioneer of intrusion detection. Her 1987 paper “An Intrusion-Detection Model” described how monitoring audit records for abnormal behaviour could reveal break-ins, shaping decades of IDS research.",
+      "link": { "label": "Faculty page, Naval Postgraduate School", "url": "https://faculty.nps.edu/dedennin/" },
+      "checked": "2026-12-22"
+    },
+    {
+      "name": "Ken Thompson",
+      "role": "Computer scientist and co-creator of UNIX",
+      "contribution": "In his short 1984 paper “Reflections on Trusting Trust”, he showed how a compiler could hide a backdoor and then hide the evidence of itself. It remains a classic lesson in trust and software supply-chain security.",
+      "link": { "label": "Reflections on Trusting Trust (CACM, 1984)", "url": "https://doi.org/10.1145/358198.358210" },
+      "checked": "2026-12-22"
+    },
+    {
+      "name": "Bruce Schneier",
+      "role": "Cryptographer, security writer and author",
+      "contribution": "A prolific writer who helps the public understand security trade-offs. He led the teams that created the Blowfish and Twofish encryption algorithms and has written widely on security engineering, privacy and policy through his books and blog.",
+      "link": { "label": "Schneier on Security", "url": "https://www.schneier.com/" },
+      "checked": "2026-12-22"
+    },
+    {
+      "name": "Ross Anderson",
+      "role": "Security researcher and professor, University of Cambridge",
+      "contribution": "Author of “Security Engineering”, a widely used textbook on building dependable systems, and a researcher on hardware security, payment systems and the economics of security.",
+      "link": { "label": "Official page, University of Cambridge", "url": "https://www.cl.cam.ac.uk/~rja14/" },
+      "checked": "2026-12-22"
+    },
+    {
+      "name": "Syed Ishtiaque Ahmed",
+      "role": "Associate Professor of Computer Science, University of Toronto",
+      "contribution": "Studies how people in Bangladesh and the Global South use and experience technology, including digital privacy with shared mobile phones and biometric SIM registration. His work shows why security research must listen to local contexts.",
+      "link": { "label": "Official page", "url": "https://ishtiaque.net/" },
+      "checked": "2026-12-22"
+    },
+    {
+      "name": "Franziska Roesner",
+      "role": "Professor, Paul G. Allen School of Computer Science & Engineering, University of Washington",
+      "contribution": "Researches computer security and privacy, focusing on the security and privacy challenges faced by users of existing and emerging technologies. She co-directs the Security and Privacy Research Lab at the University of Washington.",
+      "link": { "label": "Official page, University of Washington", "url": "https://www.franziroesner.com/" },
+      "checked": "2026-12-22"
+    }
+  ],
+
+  "venues": [
+    { "name": "IEEE Symposium on Security and Privacy (IEEE S&P)", "type": "Conference", "scope": "One of the oldest and most respected academic security conferences, covering both technical attacks and defences and security policy.", "url": "https://www.ieee-security.org/TC/SP-Index.html", "checked": "2026-12-22" },
+    { "name": "ACM CCS", "type": "Conference", "scope": "The ACM Conference on Computer and Communications Security, a top venue for security and privacy research across systems, cryptography and applications.", "url": "https://www.sigsac.org/ccs.html", "checked": "2026-12-22" },
+    { "name": "USENIX Security Symposium", "type": "Conference", "scope": "A leading systems-oriented security conference. Many of its papers, such as the Mirai botnet and LLM training-data studies, are freely available online.", "url": "https://www.usenix.org/conferences/byname/108", "checked": "2026-12-22" },
+    { "name": "NDSS Symposium", "type": "Conference", "scope": "The Network and Distributed System Security Symposium, a major conference focused on network, systems and applied security.", "url": "https://www.ndss-symposium.org/", "checked": "2026-12-22" },
+    { "name": "ACSAC", "type": "Conference", "scope": "The Annual Computer Security Applications Conference, known for applied security research and practical papers with a strong systems flavour.", "url": "https://www.acsac.org/", "checked": "2026-12-22" },
+    { "name": "IEEE Transactions on Information Forensics and Security (TIFS)", "type": "Journal", "scope": "A top IEEE journal for forensics, security and privacy research, including biometrics, multimedia security and network security.", "url": "https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=10206", "checked": "2026-12-22" },
+    { "name": "IEEE Transactions on Dependable and Secure Computing (TDSC)", "type": "Journal", "scope": "An IEEE journal on the design, evaluation and assurance of dependable and secure systems.", "url": "https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=8858", "checked": "2026-12-22" },
+    { "name": "IEEE Transactions on Privacy (TP)", "type": "Journal", "scope": "A newer fully open-access IEEE journal focused on privacy and data protection across technical, social and policy aspects.", "url": "https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=10167710", "checked": "2026-12-22" },
+    { "name": "IEEE Security & Privacy", "type": "Journal", "scope": "A magazine-style IEEE publication that explains security and privacy research, practice and policy to a broad audience. Very readable for newcomers.", "url": "https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=8013", "checked": "2026-12-22" },
+    { "name": "Proceedings on Privacy Enhancing Technologies (PoPETs)", "type": "Journal", "scope": "An open-access journal for privacy-enhancing technologies and usable privacy research, published in connection with the PETS symposium.", "url": "https://petsymposium.org/", "checked": "2026-12-22" }
+  ],
+
+  "videos": [
+    {
+      "id": "bPVaOlJ6ln0",
+      "title": "Cybersecurity: Crash Course Computer Science #31",
+      "channel": "CrashCourse",
+      "stage": "Beginner",
+      "why": "A 12-minute tour of the core ideas: what security means, how attackers break in and the basic defences. A friendly first video before any technical reading.",
+      "url": "https://www.youtube.com/watch?v=bPVaOlJ6ln0",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "jhXCTbFnK8o",
+      "title": "Cryptography: Crash Course Computer Science #33",
+      "channel": "CrashCourse",
+      "stage": "Beginner",
+      "why": "Explains encryption, symmetric and public-key cryptography and digital signatures with simple visuals. Watch it before the cryptography lessons.",
+      "url": "https://www.youtube.com/watch?v=jhXCTbFnK8o",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "8ZtInClXe1Q",
+      "title": "How NOT to Store Passwords! - Computerphile",
+      "channel": "Computerphile",
+      "stage": "Beginner",
+      "why": "Shows why storing passwords as plain text is dangerous and how hashing and salting help. Short, clear and directly useful for your lab audit.",
+      "url": "https://www.youtube.com/watch?v=8ZtInClXe1Q",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "9HOpanT0GRs",
+      "title": "Harvard CS50’s Intro to Cybersecurity – Full University Course",
+      "channel": "freeCodeCamp.org",
+      "stage": "Beginner",
+      "why": "A full university-style course you can work through slowly alongside Stages 1 and 2. Come back to individual chapters as your roadmap needs them.",
+      "url": "https://www.youtube.com/watch?v=9HOpanT0GRs",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "GqmQg-cszw4",
+      "title": "1. Introduction, Threat Models",
+      "channel": "MIT OpenCourseWare",
+      "stage": "Intermediate",
+      "why": "MIT’s computer systems security lecture introduces threat models: a structured way to think about what you are protecting and from whom. That way of thinking sits behind every good security project.",
+      "url": "https://www.youtube.com/watch?v=GqmQg-cszw4",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "_jKylhJtPmI",
+      "title": "Hacking Websites with SQL Injection - Computerphile",
+      "channel": "Computerphile",
+      "stage": "Intermediate",
+      "why": "A clear demonstration of how a web app can be tricked through its input, and why parameterised queries matter. Use the idea only on local training apps such as Juice Shop or DVWA.",
+      "url": "https://www.youtube.com/watch?v=_jKylhJtPmI",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "86cQJ0MMses",
+      "title": "TLS Handshake Explained - Computerphile",
+      "channel": "Computerphile",
+      "stage": "Intermediate",
+      "why": "Walks through how a browser and a server set up an encrypted HTTPS connection. Helps you understand certificates, keys and what the padlock really means.",
+      "url": "https://www.youtube.com/watch?v=86cQJ0MMses",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "2aHkqB2-46k",
+      "title": "Lecture 1: Introduction to Cryptography by Christof Paar",
+      "channel": "Introduction to Cryptography by Christof Paar",
+      "stage": "Advanced",
+      "why": "A full university lecture that begins the mathematics of cryptography properly. Watch it if your thesis leans toward encryption, hashing or secure protocols.",
+      "url": "https://www.youtube.com/watch?v=2aHkqB2-46k",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "oS2O75H57qU",
+      "title": "Writing a Simple Buffer Overflow Exploit",
+      "channel": "LiveOverflow",
+      "stage": "Advanced",
+      "why": "A hands-on look at how a memory-safety bug (a mistake in how a program handles memory) can be turned into an exploit. For learning only: repeat it exclusively in your own isolated virtual machine.",
+      "url": "https://www.youtube.com/watch?v=oS2O75H57qU",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "pLluFxHrc30",
+      "title": "How WanaCrypt Encrypts Your Files - Computerphile",
+      "channel": "Computerphile",
+      "stage": "Advanced",
+      "why": "Explains how the WannaCry ransomware encrypted victims’ files and why recovery was so hard. A concrete, technical look at a real incident from 2017.",
+      "url": "https://www.youtube.com/watch?v=pLluFxHrc30",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "cf3zxHuSM2Y",
+      "title": "Mikko Hypponen: Fighting viruses, defending the net",
+      "channel": "TED",
+      "stage": "Research & real world",
+      "why": "A security researcher’s stories from decades of fighting malware, from early viruses to state-backed attacks. Good for seeing the big picture and the human side of security.",
+      "url": "https://www.youtube.com/watch?v=cf3zxHuSM2Y",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "z2_TLz9TpwY",
+      "title": "DEF CON 30 - Sick Codes -  Hacking the Farm = Breaking Badly into Agricultural Devices",
+      "channel": "DEFCONConference",
+      "stage": "Research & real world",
+      "why": "A DEF CON talk showing how everyday agricultural devices can have surprising security weaknesses. Useful for seeing how security research reaches beyond banks and websites — including farms.",
+      "url": "https://www.youtube.com/watch?v=z2_TLz9TpwY",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "AwqbYqltMbI",
+      "title": "AI Broke Cybersecurity — Can It Fix It? | Mikko Hypponen | TED",
+      "channel": "TED",
+      "stage": "Research & real world",
+      "why": "A recent big-picture talk on how artificial intelligence is changing both attacks and defences. Useful for thinking about future directions and open problems.",
+      "url": "https://www.youtube.com/watch?v=AwqbYqltMbI",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "yVwAodrjZMY",
+      "title": "How we take back the internet | Edward Snowden",
+      "channel": "TED",
+      "stage": "Research & real world",
+      "why": "A widely watched talk about mass surveillance (watching many people’s communications at scale), privacy and who controls the internet. Pair it with the privacy and ethics sections of this guide for a balanced discussion.",
+      "url": "https://www.youtube.com/watch?v=yVwAodrjZMY",
+      "checked": "2026-12-22"
+    }
+  ],
+
+  "papers": [
+    {
+      "id": "yao-2024-llm-security-survey",
+      "title": "A survey on large language model (LLM) security and privacy: The Good, The Bad, and The Ugly",
+      "authors": "Yifan Yao, Jinhao Duan, Kaidi Xu, Yuanfang Cai, Zhibo Sun, Yue Zhang",
+      "year": 2024,
+      "venue": "High-Confidence Computing",
+      "kind": "Survey",
+      "difficulty": "Intermediate",
+      "url": "https://doi.org/10.1016/j.hcc.2024.100211",
+      "linkLabel": "DOI",
+      "summary": "A survey of how large language models (LLMs) such as ChatGPT-style systems interact with security and privacy. It groups the literature into “the Good” (using LLMs to improve security and privacy), “the Bad” (using them for attacks) and “the Ugly” (vulnerabilities inside LLMs and possible defences).",
+      "why": "A readable map of a fast-moving area if you are considering an AI-and-security thesis. It also shows where the authors say more research is needed.",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "buczak-guven-2016-ids-survey",
+      "title": "A Survey of Data Mining and Machine Learning Methods for Cyber Security Intrusion Detection",
+      "authors": "Anna L. Buczak, Erhan Guven",
+      "year": 2016,
+      "venue": "IEEE Communications Surveys & Tutorials",
+      "kind": "Survey",
+      "difficulty": "Intermediate",
+      "url": "https://doi.org/10.1109/COMST.2015.2494502",
+      "linkLabel": "DOI",
+      "summary": "Surveys machine learning and data-mining methods used for intrusion detection, with short tutorials on each method, well-known datasets and a discussion of practical challenges.",
+      "why": "A clear starting point for an intrusion-detection thesis that compares or improves detection methods. It is also a good example of how to organise a survey.",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "sicari-2015-iot-security",
+      "title": "Security, privacy and trust in Internet of Things: The road ahead",
+      "authors": "S. Sicari, A. Rizzardi, L. A. Grieco, A. Coen-Porisini",
+      "year": 2015,
+      "venue": "Computer Networks",
+      "kind": "Survey",
+      "difficulty": "Intermediate",
+      "url": "https://doi.org/10.1016/j.comnet.2014.11.008",
+      "linkLabel": "DOI",
+      "summary": "Reviews the security, privacy and trust challenges of the Internet of Things (IoT — everyday devices with sensors and internet connections), and surveys existing solutions and open research directions.",
+      "why": "A solid introduction to IoT security, useful if you want to work with smart-home devices, sensors or agricultural technology.",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "herley-2017-science-security",
+      "title": "SoK: Science, Security and the Elusive Goal of Security as a Scientific Pursuit",
+      "authors": "Cormac Herley, P. C. van Oorschot",
+      "year": 2017,
+      "venue": "IEEE Symposium on Security and Privacy (S&P)",
+      "kind": "Survey",
+      "difficulty": "Intermediate",
+      "url": "https://doi.org/10.1109/SP.2017.38",
+      "linkLabel": "DOI",
+      "summary": "A “Systematization of Knowledge” (SoK — a paper that organises and questions what a field knows) that asks what it means for security research to be scientific. It reviews ideas from the history and philosophy of science and points out weak habits in security research.",
+      "why": "Read it before designing your method: it will help you ask whether your experiment really supports your claim, and it is excellent material for your limitations section.",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "saltzer-schroeder-1975-protection",
+      "title": "The protection of information in computer systems",
+      "authors": "Jerome H. Saltzer, Michael D. Schroeder",
+      "year": 1975,
+      "venue": "Proceedings of the IEEE",
+      "kind": "Key older paper",
+      "difficulty": "Intermediate",
+      "url": "https://doi.org/10.1109/PROC.1975.9939",
+      "linkLabel": "DOI",
+      "summary": "A classic tutorial on protecting stored information in computer systems. It explains core design principles (such as least privilege and fail-safe defaults) and compares ways of controlling access to files and memory.",
+      "why": "The design principles in its first section are still quoted today. Read those first; the architecture sections can wait until you need them.",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "thompson-1984-trusting-trust",
+      "title": "Reflections on trusting trust",
+      "authors": "Ken Thompson",
+      "year": 1984,
+      "venue": "Communications of the ACM",
+      "kind": "Key older paper",
+      "difficulty": "Beginner",
+      "url": "https://doi.org/10.1145/358198.358210",
+      "linkLabel": "DOI",
+      "summary": "In this short classic, Ken Thompson explains how a compiler (the program that turns source code into runnable programs) could hide a backdoor and then hide the evidence of itself. The lesson is that trust in software depends on trusting the people and tools that built it.",
+      "why": "Very short, very memorable, and the seed of today’s software supply-chain security. A perfect first paper.",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "denning-1987-intrusion-detection",
+      "title": "An Intrusion-Detection Model",
+      "authors": "Dorothy E. Denning",
+      "year": 1987,
+      "venue": "IEEE Transactions on Software Engineering",
+      "kind": "Key older paper",
+      "difficulty": "Advanced",
+      "url": "https://doi.org/10.1109/TSE.1987.232894",
+      "linkLabel": "DOI",
+      "summary": "Introduces a general model for a real-time intrusion-detection expert system (software that watches a computer’s activity and raises an alarm when it sees unusual behaviour). It represents normal behaviour with profiles and statistical measures, and decides when activity is abnormal.",
+      "why": "The foundational paper behind intrusion-detection research. Read the introduction and model diagrams first; the details are dense, but the core idea — detecting attacks by watching for abnormal usage — is easy to grasp.",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "anderson-1994-cryptosystems-fail",
+      "title": "Why cryptosystems fail",
+      "authors": "Ross J. Anderson",
+      "year": 1994,
+      "venue": "Communications of the ACM",
+      "kind": "Key older paper",
+      "difficulty": "Beginner",
+      "url": "https://doi.org/10.1145/188280.188291",
+      "linkLabel": "DOI",
+      "summary": "Using examples from real banking and payment systems, Anderson argues that cryptography rarely fails because the maths is broken. It fails because of implementation mistakes, poor procedures and people working around badly designed systems.",
+      "why": "A readable and slightly humbling paper that shows why security is more than encryption. Great motivation for human-centred or systems-security topics.",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "carlini-2021-extracting-training-data",
+      "title": "Extracting Training Data from Large Language Models",
+      "authors": "Nicholas Carlini, Florian Tramer, Eric Wallace, et al.",
+      "year": 2021,
+      "venue": "30th USENIX Security Symposium",
+      "kind": "Recent",
+      "difficulty": "Advanced",
+      "url": "https://www.usenix.org/conference/usenixsecurity21/presentation/carlini-extracting",
+      "linkLabel": "USENIX",
+      "summary": "Shows that large language models can sometimes reproduce private or identifying text from their training data when given carefully chosen prompts, for example personal information and code. The authors analyse why this happens and suggest possible mitigations.",
+      "why": "A landmark paper on privacy risks of modern AI. Read the examples and discussion first; the attack details are advanced, and you should not try them on other people’s private data.",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "alam-2024-cybersecurity-bangladesh",
+      "title": "Citizens’ engagement with cybersecurity measures in Bangladesh: a cross-sectional study",
+      "authors": "Md Shafiul Alam, Saif Ahmed, Mohsin Dhali, Syed Shah Alam",
+      "year": 2024,
+      "venue": "International Journal of Information Security",
+      "kind": "Recent",
+      "difficulty": "Beginner",
+      "url": "https://doi.org/10.1007/s10207-024-00918-9",
+      "linkLabel": "DOI",
+      "summary": "Reports a cross-sectional study (data collected from people at one point in time) of the psychological and technical factors that influence whether citizens in Bangladesh engage with cybersecurity measures in e-governance (digital government) systems. It examines how perceived threat, perceived exposure to risk and views about security features — such as technical security, user-friendly security and system efficiency — relate to citizens’ attitudes, trust and behaviour.",
+      "why": "Directly relevant local evidence and a useful example of how a survey-based security thesis is structured. Read the method and limitations carefully if you plan a similar study.",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "fang-2024-llm-agents-exploit",
+      "title": "LLM Agents can Autonomously Exploit One-day Vulnerabilities",
+      "authors": "Richard Fang, Rohan Bindu, Akul Gupta, Daniel Kang",
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "kind": "Recent",
+      "difficulty": "Advanced",
+      "url": "https://arxiv.org/abs/2404.08144",
+      "linkLabel": "arXiv",
+      "summary": "Tests whether an AI agent built on a large language model can exploit one-day vulnerabilities (known, publicly described software weaknesses) in real-world systems. On a dataset of 15 such vulnerabilities, the GPT-4 agent exploited 87% of them when given the public CVE description (the official note describing the weakness), while the other models tested (GPT-3.5 and open-source LLMs) and open-source scanners (ZAP and Metasploit) exploited 0%. Without the description, GPT-4’s success fell to 7%.",
+      "why": "A much-discussed paper at the meeting point of AI and security. Read it critically: the dataset has only 15 vulnerabilities and the setup is specific, which makes it a good example for discussing how to interpret a dramatic result.",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "zou-2024-poisonedrag",
+      "title": "PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models",
+      "authors": "Wei Zou, Runpeng Geng, Binghui Wang, Jinyuan Jia",
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "kind": "Recent",
+      "difficulty": "Advanced",
+      "url": "https://arxiv.org/abs/2402.07867",
+      "linkLabel": "arXiv",
+      "summary": "Retrieval-augmented generation (RAG) lets a language model look up documents from an external knowledge base before answering. This paper shows that injecting just five malicious texts per target question into a knowledge base containing millions of texts could make the model produce an attacker-chosen answer for that question in 90% of cases, and that the defences the authors evaluated were not enough to stop it.",
+      "why": "A clear example of how new AI systems create new attack surfaces. Important reading if you are interested in LLM security or trustworthy search and question-answering systems. The arXiv page notes that the paper was accepted to the USENIX Security Symposium 2025.",
+      "checked": "2026-12-22"
+    }
+  ]
+}

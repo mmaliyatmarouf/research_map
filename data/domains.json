@@ -1,0 +1,535 @@
+[
+  {
+    "id": "ai",
+    "name": "Machine learning",
+    "emoji": "🧠",
+    "tagline": "Programs that learn patterns from data and make predictions.",
+    "tags": [
+      "math",
+      "code"
+    ],
+    "accent": "#5b35f5",
+    "hasGuide": true,
+    "keywords": [
+      "artificial intelligence",
+      "ml",
+      "deep learning",
+      "neural networks",
+      "model",
+      "prediction",
+      "bangla",
+      "health",
+      "agriculture",
+      "chatbot"
+    ]
+  },
+  {
+    "id": "nlp",
+    "name": "Natural language processing",
+    "emoji": "💬",
+    "tagline": "Teaching computers to work with human language.",
+    "tags": [
+      "code",
+      "people"
+    ],
+    "accent": "#e11d74",
+    "hasGuide": false,
+    "keywords": [
+      "language",
+      "text",
+      "bangla",
+      "speech",
+      "translation",
+      "chatbot",
+      "llm",
+      "sentiment",
+      "culture"
+    ]
+  },
+  {
+    "id": "cv",
+    "name": "Computer vision",
+    "emoji": "👁️",
+    "tagline": "Getting information out of images and video.",
+    "tags": [
+      "math",
+      "code"
+    ],
+    "accent": "#2563eb",
+    "hasGuide": false,
+    "keywords": [
+      "images",
+      "video",
+      "recognition",
+      "medical imaging",
+      "camera",
+      "face",
+      "health",
+      "agriculture",
+      "drones"
+    ]
+  },
+  {
+    "id": "sec",
+    "name": "Cybersecurity",
+    "emoji": "🔐",
+    "tagline": "Protecting systems, networks and data from attack.",
+    "tags": [
+      "code",
+      "systems"
+    ],
+    "accent": "#dc2626",
+    "hasGuide": true,
+    "keywords": [
+      "security",
+      "hacking",
+      "privacy",
+      "malware",
+      "fraud",
+      "cyber",
+      "online safety",
+      "network security",
+      "cybersecurity",
+      "phishing",
+      "cryptography",
+      "ethical hacking",
+      "data privacy"
+    ]
+  },
+  {
+    "id": "data",
+    "name": "Data science",
+    "emoji": "📊",
+    "tagline": "Turning large, messy data into useful findings.",
+    "tags": [
+      "math",
+      "people"
+    ],
+    "accent": "#0284c7",
+    "hasGuide": false,
+    "keywords": [
+      "analytics",
+      "statistics",
+      "visualisation",
+      "insights",
+      "health",
+      "agriculture",
+      "business",
+      "bangla",
+      "city data"
+    ]
+  },
+  {
+    "id": "iot",
+    "name": "IoT and embedded systems",
+    "emoji": "📡",
+    "tagline": "Small computers with sensors that act in the physical world.",
+    "tags": [
+      "hardware",
+      "systems"
+    ],
+    "accent": "#c2410c",
+    "hasGuide": false,
+    "keywords": [
+      "embedded",
+      "sensors",
+      "arduino",
+      "raspberry pi",
+      "smart home",
+      "agriculture",
+      "flood",
+      "device",
+      "smart city"
+    ]
+  },
+  {
+    "id": "vlsi",
+    "name": "VLSI and computer architecture",
+    "emoji": "🔬",
+    "tagline": "Designing chips and processors.",
+    "tags": [
+      "hardware",
+      "math"
+    ],
+    "accent": "#7c3aed",
+    "hasGuide": false,
+    "keywords": [
+      "chip",
+      "chip design",
+      "processor",
+      "fpga",
+      "circuit",
+      "semiconductor",
+      "hardware"
+    ]
+  },
+  {
+    "id": "net",
+    "name": "Computer networks",
+    "emoji": "🌐",
+    "tagline": "Moving data and running services across many machines.",
+    "tags": [
+      "systems",
+      "code"
+    ],
+    "accent": "#0891b2",
+    "hasGuide": false,
+    "keywords": [
+      "networking",
+      "internet",
+      "protocols",
+      "wireless",
+      "5g",
+      "traffic",
+      "cloud",
+      "security"
+    ]
+  },
+  {
+    "id": "se",
+    "name": "Software engineering",
+    "emoji": "🛠️",
+    "tagline": "How software is built, tested and maintained.",
+    "tags": [
+      "code",
+      "people"
+    ],
+    "accent": "#059669",
+    "hasGuide": false,
+    "keywords": [
+      "software",
+      "apps",
+      "programming",
+      "testing",
+      "web",
+      "mobile app",
+      "education",
+      "business",
+      "startup"
+    ]
+  },
+  {
+    "id": "hci",
+    "name": "Human-computer interaction (HCI)",
+    "emoji": "🖐️",
+    "tagline": "How people use technology, and how to design it better.",
+    "tags": [
+      "people"
+    ],
+    "accent": "#db2777",
+    "hasGuide": false,
+    "keywords": [
+      "user experience",
+      "ux",
+      "design",
+      "usability",
+      "accessibility",
+      "bangla",
+      "students",
+      "health",
+      "education"
+    ]
+  },
+  {
+    "id": "rob",
+    "name": "Robotics",
+    "emoji": "🤖",
+    "tagline": "Machines that sense, decide and move.",
+    "tags": [
+      "hardware",
+      "math"
+    ],
+    "accent": "#ea580c",
+    "hasGuide": false,
+    "keywords": [
+      "robot",
+      "drones",
+      "machines",
+      "control",
+      "automation",
+      "agriculture",
+      "health"
+    ]
+  },
+  {
+    "id": "th",
+    "name": "Algorithms and theory",
+    "emoji": "♾️",
+    "tagline": "Proving what computers can do and how efficiently.",
+    "tags": [
+      "math"
+    ],
+    "accent": "#4f46e5",
+    "hasGuide": false,
+    "keywords": [
+      "theory",
+      "proofs",
+      "algorithms",
+      "complexity",
+      "logic",
+      "optimisation"
+    ]
+  },
+  {
+    "id": "qc",
+    "name": "Quantum computing",
+    "emoji": "⚛️",
+    "tagline": "Computing with qubits, which can solve certain problems in new ways.",
+    "tags": [
+      "math"
+    ],
+    "accent": "#9333ea",
+    "hasGuide": false,
+    "keywords": [
+      "quantum",
+      "qubits",
+      "physics",
+      "cryptography"
+    ]
+  },
+  {
+    "id": "cloud",
+    "name": "Cloud computing",
+    "emoji": "☁️",
+    "tagline": "Renting computing and storage over the internet, at scale.",
+    "tags": [
+      "systems",
+      "code"
+    ],
+    "accent": "#0369a1",
+    "hasGuide": false,
+    "keywords": [
+      "servers",
+      "infrastructure",
+      "containers",
+      "distributed systems",
+      "startup",
+      "scaling"
+    ]
+  },
+  {
+    "id": "chain",
+    "name": "Blockchain",
+    "emoji": "⛓️",
+    "tagline": "Shared records that many parties can verify without one owner.",
+    "tags": [
+      "code",
+      "systems"
+    ],
+    "accent": "#a16207",
+    "hasGuide": false,
+    "keywords": [
+      "crypto",
+      "smart contracts",
+      "trust",
+      "finance",
+      "supply chain",
+      "land records",
+      "online safety"
+    ]
+  },
+  {
+    "id": "big",
+    "name": "Big data",
+    "emoji": "🗄️",
+    "tagline": "Storing and processing data too large for one machine.",
+    "tags": [
+      "code",
+      "systems",
+      "math"
+    ],
+    "accent": "#0f766e",
+    "hasGuide": false,
+    "keywords": [
+      "data",
+      "datasets",
+      "pipelines",
+      "databases",
+      "city data",
+      "analytics"
+    ]
+  },
+  {
+    "id": "bio",
+    "name": "Bioinformatics",
+    "emoji": "🧬",
+    "tagline": "Using computing to understand genes, proteins and disease.",
+    "tags": [
+      "math",
+      "code",
+      "people"
+    ],
+    "accent": "#15803d",
+    "hasGuide": false,
+    "keywords": [
+      "biology",
+      "genomics",
+      "health",
+      "medicine",
+      "dna",
+      "proteins",
+      "drug discovery",
+      "agriculture"
+    ]
+  },
+  {
+    "id": "xr",
+    "name": "AR and VR",
+    "emoji": "🥽",
+    "tagline": "Mixing digital objects with the real world, or replacing it.",
+    "tags": [
+      "code",
+      "people",
+      "hardware"
+    ],
+    "accent": "#c026d3",
+    "hasGuide": false,
+    "keywords": [
+      "vr",
+      "ar",
+      "virtual reality",
+      "augmented reality",
+      "headsets",
+      "games",
+      "education",
+      "culture",
+      "health"
+    ]
+  },
+  {
+    "id": "edge",
+    "name": "Edge AI",
+    "emoji": "⚡",
+    "tagline": "Running AI on the device instead of a distant server.",
+    "tags": [
+      "hardware",
+      "code",
+      "systems"
+    ],
+    "accent": "#be123c",
+    "hasGuide": false,
+    "keywords": [
+      "on-device",
+      "tinyml",
+      "microcontroller",
+      "phone",
+      "raspberry pi",
+      "iot",
+      "embedded",
+      "health",
+      "agriculture"
+    ]
+  },
+  {
+    "id": "twin",
+    "name": "Digital twins",
+    "emoji": "🪞",
+    "tagline": "A live virtual copy of a machine, building or city.",
+    "tags": [
+      "systems",
+      "hardware",
+      "math"
+    ],
+    "accent": "#475569",
+    "hasGuide": false,
+    "keywords": [
+      "simulation",
+      "city",
+      "buildings",
+      "flood",
+      "traffic",
+      "energy",
+      "industry",
+      "sensors",
+      "climate"
+    ]
+  },
+  {
+    "id": "green",
+    "name": "Green computing",
+    "emoji": "🌱",
+    "tagline": "Cutting the energy and waste cost of computing.",
+    "tags": [
+      "systems",
+      "hardware"
+    ],
+    "accent": "#4d7c0f",
+    "hasGuide": false,
+    "keywords": [
+      "energy",
+      "sustainability",
+      "climate",
+      "power",
+      "efficiency",
+      "data centres"
+    ]
+  },
+  {
+    "id": "gfx",
+    "name": "Computer graphics and games",
+    "emoji": "🎮",
+    "tagline": "Making pictures, animations and games with code, from 3D worlds to what you see on screen.",
+    "tags": [
+      "math",
+      "code",
+      "people"
+    ],
+    "accent": "#e11d48",
+    "hasGuide": false,
+    "keywords": [
+      "games",
+      "graphics",
+      "3d",
+      "animation",
+      "rendering",
+      "game design",
+      "visuals",
+      "education"
+    ]
+  },
+  {
+    "id": "pl",
+    "name": "Programming languages and compilers",
+    "emoji": "🧩",
+    "tagline": "How code is designed, checked and turned into instructions a machine can run.",
+    "tags": [
+      "code",
+      "math",
+      "systems"
+    ],
+    "accent": "#6d28d9",
+    "hasGuide": false,
+    "keywords": [
+      "compilers",
+      "programming",
+      "languages",
+      "parsing",
+      "type systems",
+      "code",
+      "software"
+    ]
+  },
+  {
+    "id": "hpc",
+    "name": "Parallel and high-performance computing",
+    "emoji": "🚀",
+    "tagline": "Using many processors at once to solve huge scientific and engineering problems faster.",
+    "tags": [
+      "math",
+      "code",
+      "hardware"
+    ],
+    "accent": "#0e7490",
+    "hasGuide": false,
+    "keywords": [
+      "supercomputer",
+      "parallel",
+      "cuda",
+      "gpu",
+      "simulation",
+      "cluster",
+      "climate",
+      "scientific computing"
+    ]
+  }
+]
